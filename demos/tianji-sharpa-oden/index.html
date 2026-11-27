@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="破晓智能团队（Phanes AI）灵巧手多任务模型自主推理演示，涵盖蒙眼抓瓶子、轻捏薯片、插数据线、拧瓶盖、按遥控器、关东煮等12项真机操作任务。">
+  <meta name="description" content="破晓智能团队（Phanes AI）灵巧手多任务模型自主推理演示，涵盖关东煮、轻捏薯片、翻书、插数据线、拧瓶盖、按遥控器、操作咖啡机等10项真机操作任务。">
   <title>破晓智能团队 · 灵巧手多任务模型自主推理演示</title>
   <style>
     :root {
@@ -589,15 +589,15 @@
       </div>
       <div class="hero-meta">
         <span class="pill pill--accent">模型自主推理</span>
-        <span class="pill">12 项真机任务</span>
+        <span class="pill">10 项真机任务</span>
       </div>
     </header>
 
     <section class="theater" id="stage" aria-label="演示视频播放区">
       <div class="player-card">
         <div class="stage-wrap">
-          <video id="stageVideo" controls playsinline preload="metadata" poster="media/dex/blind-bottle.jpg" aria-label="破晓智能团队灵巧手操作演示">
-            <source id="stageSource" src="media/dex/blind-bottle.mp4" type="video/mp4">
+          <video id="stageVideo" controls playsinline preload="metadata" poster="media/dex/oden-studio.jpg" aria-label="破晓智能团队灵巧手操作演示">
+            <source id="stageSource" src="media/dex/oden-studio.mp4" type="video/mp4">
             您的浏览器不支持在线播放，请直接下载视频观看。
           </video>
         </div>
@@ -606,20 +606,20 @@
             <div class="stage-title-row">
               <h2 class="stage-title">
                 <span class="stage-num" id="stageNum">01</span>
-                <span id="stageTitle">蒙眼抓瓶子</span>
+                <span id="stageTitle">关东煮</span>
               </h2>
-              <span class="stage-cat" id="stageCat">触觉与力控</span>
+              <span class="stage-cat" id="stageCat">手内与双手协同</span>
             </div>
-            <p class="stage-desc" id="stageDesc">视觉遮蔽下的纯触觉感知与抓取</p>
+            <p class="stage-desc" id="stageDesc">双手协同持杯、挑取串物并稳态装杯</p>
           </div>
           <div class="stage-actions">
-            <div class="ver-switch" id="verSwitch" role="group" aria-label="关东煮版本切换" hidden>
-              <button type="button" data-ver="studio" aria-pressed="true">摄影棚版 00:29</button>
-              <button type="button" data-ver="live" aria-pressed="false">现场完整版 02:01</button>
+            <div class="ver-switch" id="verSwitch" role="group" aria-label="关东煮演示切换">
+              <button type="button" data-ver="skewer" aria-pressed="true">挑串盛装 00:29</button>
+              <button type="button" data-ver="order" aria-pressed="false">语音点单交互 02:01</button>
             </div>
             <button type="button" class="auto-btn" id="autoBtn" aria-pressed="true" title="当前视频播放结束后自动切换下一项">连播</button>
-            <span class="stage-dur" id="stageDur">00:08</span>
-            <a class="dl-link" id="stageDownload" href="media/dex/blind-bottle.mp4" download>下载视频</a>
+            <span class="stage-dur" id="stageDur" hidden>00:29</span>
+            <a class="dl-link" id="stageDownload" href="media/dex/oden-studio.mp4" download>下载视频</a>
           </div>
         </div>
       </div>
@@ -627,7 +627,7 @@
       <aside class="playlist" aria-label="任务播放列表">
         <div class="playlist-head">
           <strong>演示队列</strong>
-          <span id="playlistStatus">01 / 12</span>
+          <span id="playlistStatus">01 / 10</span>
         </div>
         <ul class="playlist-scroll" id="playlist"></ul>
       </aside>
@@ -637,11 +637,10 @@
       <div class="gallery-head">
         <h2>全部演示任务</h2>
         <div class="filters" id="filters" role="group" aria-label="按操作能力筛选">
-          <button class="filter-btn" type="button" data-cat="all" aria-pressed="true">全部 (12)</button>
-          <button class="filter-btn" type="button" data-cat="tactile" aria-pressed="false">触觉与力控 (3)</button>
-          <button class="filter-btn" type="button" data-cat="inhand" aria-pressed="false">精密与手内操作 (3)</button>
-          <button class="filter-btn" type="button" data-cat="bimanual" aria-pressed="false">双手长程协同 (3)</button>
-          <button class="filter-btn" type="button" data-cat="sorting" aria-pressed="false">分拣与整理 (3)</button>
+          <button class="filter-btn" type="button" data-cat="all" aria-pressed="true">全部 (10)</button>
+          <button class="filter-btn" type="button" data-cat="tactile" aria-pressed="false">精细力控与插拔 (3)</button>
+          <button class="filter-btn" type="button" data-cat="dexterous" aria-pressed="false">手内与双手协同 (4)</button>
+          <button class="filter-btn" type="button" data-cat="sorting" aria-pressed="false">桌面分拣与整理 (3)</button>
         </div>
       </div>
       <div class="grid" id="gallery"></div>
@@ -658,22 +657,39 @@
       "use strict";
 
       var CAT_LABELS = {
-        tactile: "触觉与力控",
-        inhand: "精密与手内操作",
-        bimanual: "双手长程协同",
-        sorting: "分拣与整理"
+        tactile: "精细力控与插拔",
+        dexterous: "手内与双手协同",
+        sorting: "桌面分拣与整理"
       };
 
       var TASKS = [
         {
-          id: "blind-bottle",
-          title: "蒙眼抓瓶子",
-          desc: "视觉遮蔽下的纯触觉感知与抓取",
-          cat: "tactile",
-          src: "media/dex/blind-bottle.mp4",
-          poster: "media/dex/blind-bottle.jpg",
-          dur: "00:08",
-          muted: true
+          id: "oden",
+          title: "关东煮",
+          desc: "持杯挑串盛装与自然语言点单交互",
+          cat: "dexterous",
+          src: "media/dex/oden-studio.mp4",
+          poster: "media/dex/oden-studio.jpg",
+          dur: "00:29",
+          cardDur: "00:29 / 02:01",
+          dualBadge: "含点单交互",
+          muted: true,
+          versions: {
+            skewer: {
+              src: "media/dex/oden-studio.mp4",
+              poster: "media/dex/oden-studio.jpg",
+              dur: "00:29",
+              desc: "双手协同持杯、挑取串物并稳态装杯",
+              muted: true
+            },
+            order: {
+              src: "media/tianji-sharpa-oden.mp4",
+              poster: "media/poster.jpg",
+              dur: "02:01",
+              desc: "响应多品类语音点单，依次完成挑串与舀汤盛装",
+              muted: false
+            }
+          }
         },
         {
           id: "potato-chip",
@@ -699,7 +715,7 @@
           id: "cable-plug",
           title: "插数据线",
           desc: "细小接头对准接口精密插入",
-          cat: "inhand",
+          cat: "tactile",
           src: "media/dex/cable-plug.mp4",
           poster: "media/dex/cable-plug.jpg",
           dur: "00:13",
@@ -709,7 +725,7 @@
           id: "unscrew-cap",
           title: "拧瓶盖",
           desc: "双手持握瓶身与多指连续旋拧",
-          cat: "inhand",
+          cat: "dexterous",
           src: "media/dex/unscrew-cap.mp4",
           poster: "media/dex/unscrew-cap.jpg",
           dur: "00:44",
@@ -719,52 +735,17 @@
           id: "remote-press",
           title: "按遥控器",
           desc: "单手掌内稳持与拇指独立按键",
-          cat: "inhand",
+          cat: "dexterous",
           src: "media/dex/remote-press.mp4",
           poster: "media/dex/remote-press.jpg",
           dur: "00:15",
           muted: true
         },
         {
-          id: "oden",
-          title: "关东煮",
-          desc: "持杯、挑串与盛装双手协同操作",
-          cat: "bimanual",
-          src: "media/dex/oden-studio.mp4",
-          poster: "media/dex/oden-studio.jpg",
-          dur: "00:29",
-          cardDur: "00:29 / 02:01",
-          muted: true,
-          versions: {
-            studio: {
-              src: "media/dex/oden-studio.mp4",
-              poster: "media/dex/oden-studio.jpg",
-              dur: "00:29",
-              muted: true
-            },
-            live: {
-              src: "media/tianji-sharpa-oden.mp4",
-              poster: "media/poster.jpg",
-              dur: "02:01",
-              muted: false
-            }
-          }
-        },
-        {
-          id: "burger-pack",
-          title: "汉堡锡纸打包",
-          desc: "多步折叠锡纸包裹汉堡并装入纸袋",
-          cat: "bimanual",
-          src: "media/dex/burger-pack.mp4",
-          poster: "media/dex/burger-pack.jpg",
-          dur: "01:53",
-          muted: true
-        },
-        {
           id: "coffee-maker",
           title: "操作咖啡机",
           desc: "合盖、按键萃取与杯具协同配合",
-          cat: "bimanual",
+          cat: "dexterous",
           src: "media/dex/coffee-maker.mp4",
           poster: "media/dex/coffee-maker.jpg",
           dur: "00:47",
@@ -818,7 +799,7 @@
       var stageSection = document.getElementById("stage");
 
       var curIndex = -1;
-      var curVer = "studio";
+      var curVer = "skewer";
       var autoNext = true;
       var plButtons = [];
       var cardButtons = [];
@@ -838,12 +819,12 @@
             '<span class="pl-idx">' + pad(i) + '</span>' +
           '</span>' +
           '<span class="pl-text">' +
-            '<b>' + t.title + (t.versions ? '<span class="pl-dual">双版本</span>' : '') + '</b>' +
+            '<b>' + t.title + (t.dualBadge ? '<span class="pl-dual">' + t.dualBadge + '</span>' : '') + '</b>' +
             '<small>' + t.desc + '</small>' +
           '</span>' +
           '<span class="pl-time">' + t.dur + '</span>';
         btn.addEventListener("click", function () {
-          selectTask(i, { autoplay: true, ver: "studio", updateHash: true });
+          selectTask(i, { autoplay: true, ver: "skewer", updateHash: true });
         });
         li.appendChild(btn);
         playlistEl.appendChild(li);
@@ -867,7 +848,7 @@
             '<small>' + t.desc + '</small>' +
           '</div>';
         card.addEventListener("click", function () {
-          selectTask(i, { autoplay: true, ver: "studio", updateHash: true });
+          selectTask(i, { autoplay: true, ver: "skewer", updateHash: true });
           stageSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
         });
         galleryEl.appendChild(card);
@@ -918,7 +899,7 @@
         opts = opts || {};
         var task = TASKS[index];
         if (!task) return;
-        var ver = (task.versions && opts.ver && task.versions[opts.ver]) ? opts.ver : "studio";
+        var ver = (task.versions && opts.ver && task.versions[opts.ver]) ? opts.ver : "skewer";
         var sameTask = (index === curIndex);
         curIndex = index;
         curVer = ver;
@@ -926,7 +907,6 @@
         stageNum.textContent = pad(index);
         stageTitle.textContent = task.title;
         stageCat.textContent = CAT_LABELS[task.cat];
-        stageDesc.textContent = task.desc;
         playlistStatus.textContent = pad(index) + " / " + pad(TASKS.length - 1);
 
         plButtons.forEach(function (b, k) {
@@ -948,15 +928,17 @@
             vb.setAttribute("aria-pressed", String(vb.dataset.ver === ver));
           });
           var vinfo = task.versions[ver];
+          stageDesc.textContent = vinfo.desc || task.desc;
           applyMedia(vinfo.src, vinfo.poster, vinfo.dur, vinfo.muted, !!opts.autoplay);
         } else {
           verSwitch.hidden = true;
           stageDur.hidden = false;
+          stageDesc.textContent = task.desc;
           applyMedia(task.src, task.poster, task.dur, task.muted, !!opts.autoplay);
         }
 
         if (opts.updateHash) {
-          var hash = (task.id === "oden" && ver === "live") ? "#oden-live" : "#" + task.id;
+          var hash = (task.id === "oden" && ver === "order") ? "#oden-order" : "#" + task.id;
           if (history.replaceState) history.replaceState(null, "", hash);
         }
       }
@@ -980,7 +962,7 @@
 
       video.addEventListener("ended", function () {
         if (!autoNext) return;
-        selectTask((curIndex + 1) % TASKS.length, { autoplay: true, ver: "studio", updateHash: true });
+        selectTask((curIndex + 1) % TASKS.length, { autoplay: true, ver: "skewer", updateHash: true });
       });
 
       filtersEl.addEventListener("click", function (e) {
@@ -1000,21 +982,21 @@
         e.preventDefault();
         var delta = (e.key === "ArrowDown" || e.key === "ArrowRight") ? 1 : -1;
         var next = (curIndex + delta + TASKS.length) % TASKS.length;
-        selectTask(next, { autoplay: true, ver: "studio", updateHash: true });
+        selectTask(next, { autoplay: true, ver: "skewer", updateHash: true });
         plButtons[next].focus();
       });
 
       function initFromHash() {
         var raw = (location.hash || "").replace(/^#/, "");
-        if (raw === "oden-live") {
+        if (raw === "oden-order" || raw === "oden-live") {
           var odenIdx = TASKS.findIndex(function (t) { return t.id === "oden"; });
           var targetOden = odenIdx >= 0 ? odenIdx : 0;
-          selectTask(targetOden, { autoplay: false, ver: "live", scrollList: targetOden > 0, smoothList: false });
+          selectTask(targetOden, { autoplay: false, ver: "order", scrollList: targetOden > 0, smoothList: false });
           return;
         }
         var idx = TASKS.findIndex(function (t) { return t.id === raw; });
         var targetIdx = idx >= 0 ? idx : 0;
-        selectTask(targetIdx, { autoplay: false, ver: "studio", scrollList: targetIdx > 0, smoothList: false });
+        selectTask(targetIdx, { autoplay: false, ver: "skewer", scrollList: targetIdx > 0, smoothList: false });
       }
 
       window.addEventListener("resize", function () {
