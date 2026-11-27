@@ -3,30 +3,1026 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="破晓智能团队关东煮操作演示，展示持杯、舀取与盛装等双手操作。">
-  <title>破晓智能团队 · 关东煮操作演示</title>
+  <meta name="description" content="破晓智能团队（Phanes AI）灵巧手多任务模型自主推理演示，涵盖蒙眼抓瓶子、轻捏薯片、插数据线、拧瓶盖、按遥控器、关东煮等12项真机操作任务。">
+  <title>破晓智能团队 · 灵巧手多任务模型自主推理演示</title>
   <style>
-    :root{color-scheme:light;--ink:#192d40;--muted:#637180;--line:#dfe5ea;--accent:#236276}
-    *{box-sizing:border-box}body{margin:0;background:#f7f9fa;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7}
-    main{max-width:1080px;margin:0 auto;padding:62px 30px 38px}.eyebrow{font-size:12px;letter-spacing:.16em;color:var(--accent);font-weight:650;margin:0 0 14px}
-    h1{font-size:clamp(28px,4vw,43px);line-height:1.35;letter-spacing:-.025em;font-weight:650;margin:0 0 18px}h1 span{display:block;font-size:.71em;letter-spacing:0;font-weight:450;margin-top:7px}
-    .intro{max-width:760px;margin:0 0 28px;color:var(--muted);font-size:16px}video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#101820;border-radius:8px;box-shadow:0 12px 40px #18324012}
-    .video-meta{display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:13px;color:var(--muted);padding:13px 0 22px;border-bottom:1px solid var(--line)}a{color:var(--accent);text-underline-offset:4px}a:hover{color:#153e4b}a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
-    .details{margin:26px 0 0;font-size:15px;color:var(--muted)}.details strong{font-weight:600;color:var(--ink)}
-    @media(max-width:600px){main{padding:34px 18px 30px}.intro{font-size:14px}.video-meta{font-size:12px;gap:10px}video{border-radius:5px}}
+    :root {
+      color-scheme: light;
+      --paper: #fbfaf7;
+      --surface: #ffffff;
+      --surface-soft: #f3f1eb;
+      --stage: #07090d;
+      --ink: #14171f;
+      --muted: #5d6470;
+      --faint: #8b919c;
+      --line: #e5e2da;
+      --accent: #1d5c70;
+      --accent-soft: #eaf3f6;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 1px 2px rgba(14, 18, 28, .04), 0 12px 32px -12px rgba(14, 18, 28, .08);
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", "Microsoft YaHei", sans-serif;
+      --mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+      --wrap: 1180px;
+      --gutter: clamp(16px, 3.6vw, 36px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 400 15.5px/1.65 var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .wrap {
+      max-width: var(--wrap);
+      margin: 0 auto;
+      padding: clamp(28px, 4.5vw, 52px) var(--gutter) 48px;
+    }
+
+    /* Header */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px 32px;
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 10px;
+      font: 600 11.5px/1 var(--mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 92, 112, .15);
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(26px, 3.4vw, 38px);
+      line-height: 1.22;
+      letter-spacing: -.025em;
+      font-weight: 650;
+    }
+    h1 span {
+      display: block;
+      margin-top: 4px;
+      font-size: .62em;
+      font-weight: 450;
+      color: var(--muted);
+      letter-spacing: -.01em;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 12.5px;
+      line-height: 1.2;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .pill--accent {
+      background: var(--accent-soft);
+      border-color: rgba(29, 92, 112, .22);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Theater Stage + Playlist */
+    .theater {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 344px;
+      gap: 18px;
+      align-items: stretch;
+      scroll-margin-top: 20px;
+    }
+    .player-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .stage-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: var(--stage);
+    }
+    .stage-wrap video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: var(--stage);
+      object-fit: contain;
+    }
+    .stage-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 18px;
+      padding: 14px 18px;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .stage-info { min-width: 0; }
+    .stage-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+    }
+    .stage-title {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 9px;
+      margin: 0;
+      font-size: 17px;
+      font-weight: 620;
+      line-height: 1.3;
+    }
+    .stage-num {
+      font: 600 12.5px/1 var(--mono);
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .stage-cat {
+      font-size: 11.5px;
+      line-height: 1;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .stage-desc {
+      margin: 3px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .stage-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .stage-dur {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+    }
+    .stage-dur[hidden] { display: none; }
+
+    /* Segmented Controls & Auto-Next Toggle */
+    .ver-switch {
+      display: inline-flex;
+      padding: 2px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      gap: 2px;
+    }
+    .ver-switch[hidden] { display: none; }
+    .ver-switch button {
+      border: 0;
+      background: transparent;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font: 500 12px/1 var(--sans);
+      color: var(--muted);
+      cursor: pointer;
+      transition: background .16s, color .16s, box-shadow .16s;
+    }
+    .ver-switch button[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, .08);
+    }
+    .auto-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font: 500 12px/1 var(--sans);
+      cursor: pointer;
+      transition: border-color .16s, background .16s, color .16s;
+    }
+    .auto-btn[aria-pressed="true"] {
+      border-color: rgba(29, 92, 112, .28);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .dl-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .dl-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Playlist Sidebar */
+    .playlist {
+      position: relative;
+      min-height: 360px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .playlist-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--muted);
+      background: var(--surface);
+    }
+    .playlist-head strong {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .playlist-head span {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--faint);
+    }
+    .playlist-scroll {
+      position: absolute;
+      inset: 42px 0 0 0;
+      margin: 0;
+      padding: 6px;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #d3cfc4 transparent;
+    }
+    .pl-btn {
+      --prog: 0%;
+      position: relative;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px 6px 7px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      text-align: left;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      overflow: hidden;
+      transition: background .16s, border-color .16s;
+    }
+    .pl-btn:hover {
+      background: var(--paper);
+    }
+    .pl-btn[aria-current="true"] {
+      background: var(--accent-soft);
+      border-color: rgba(29, 92, 112, .24);
+    }
+    .pl-btn[aria-current="true"]::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: var(--prog);
+      background: var(--accent);
+      transition: width .2s linear;
+    }
+    .pl-thumb-wrap {
+      position: relative;
+      width: 74px;
+      aspect-ratio: 16 / 9;
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--stage);
+      flex-shrink: 0;
+    }
+    .pl-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .pl-idx {
+      position: absolute;
+      left: 4px;
+      bottom: 3px;
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: rgba(7, 9, 13, .74);
+      color: #fff;
+      font: 600 9.5px/1.1 var(--mono);
+    }
+    .pl-text { min-width: 0; }
+    .pl-text b {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+    .pl-dual {
+      font-size: 10px;
+      font-weight: 500;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(29, 92, 112, .12);
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .pl-text small {
+      display: block;
+      margin-top: 1px;
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pl-time {
+      font: 500 11px/1 var(--mono);
+      color: var(--faint);
+      font-variant-numeric: tabular-nums;
+      padding-left: 2px;
+    }
+    .pl-btn[aria-current="true"] .pl-time { color: var(--accent); font-weight: 600; }
+
+    /* Gallery Section */
+    .gallery-section {
+      margin-top: 38px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+    .gallery-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      margin-bottom: 18px;
+    }
+    .gallery-head h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 620;
+      letter-spacing: -.015em;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .filter-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font: 500 12.5px/1.1 var(--sans);
+      cursor: pointer;
+      transition: border-color .16s, background .16s, color .16s;
+    }
+    .filter-btn:hover { border-color: #c7c3b8; color: var(--ink); }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .card {
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+      overflow: hidden;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+      border-color: #cbc7ba;
+    }
+    .card[aria-current="true"] {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent), var(--shadow);
+    }
+    .card[hidden] { display: none; }
+    .card-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: var(--stage);
+      overflow: hidden;
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .3s ease;
+    }
+    .card:hover .card-media img { transform: scale(1.028); }
+    .card-num {
+      position: absolute;
+      left: 10px;
+      top: 9px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: rgba(7, 9, 13, .72);
+      color: rgba(255, 255, 255, .92);
+      font: 600 11px/1.1 var(--mono);
+      backdrop-filter: blur(4px);
+    }
+    .card-dur {
+      position: absolute;
+      right: 10px;
+      bottom: 8px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: rgba(7, 9, 13, .74);
+      color: rgba(255, 255, 255, .86);
+      font: 500 11px/1.1 var(--mono);
+      font-variant-numeric: tabular-nums;
+      backdrop-filter: blur(4px);
+    }
+    .card-body {
+      padding: 11px 14px 13px;
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-body b {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .card-cat {
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--surface-soft);
+      padding: 2px 7px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+    .card-body small {
+      display: block;
+      margin-top: 3px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .foot {
+      margin-top: 38px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 20px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .foot strong { color: var(--ink); font-weight: 600; }
+
+    button:focus-visible, a:focus-visible, video:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 960px) {
+      .theater { grid-template-columns: minmax(0, 1fr); }
+      .playlist { min-height: 0; }
+      .playlist-head { display: none; }
+      .playlist-scroll {
+        position: static;
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 8px;
+        gap: 8px;
+        scroll-snap-type: x mandatory;
+      }
+      .playlist-scroll li { flex: none; width: 228px; scroll-snap-align: start; }
+      .pl-btn {
+        grid-template-columns: 68px minmax(0, 1fr);
+        border-color: var(--line);
+        background: var(--paper);
+      }
+      .pl-thumb-wrap { width: 68px; }
+      .pl-time { display: none; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) {
+      .wrap { padding-top: 22px; padding-bottom: 34px; }
+      .eyebrow { font-size: 10px; letter-spacing: .07em; }
+      .grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .stage-bar { padding: 12px 14px; }
+      .stage-title { font-size: 15.5px; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <p class="eyebrow">ROBOT MANIPULATION DEMO</p>
-    <h1>破晓智能团队<span>关东煮操作演示</span></h1>
-    <p class="intro">破晓智能团队展示关东煮场景中的持杯、舀取与盛装等双手操作。</p>
-    <video controls playsinline preload="metadata" poster="media/poster.jpg" aria-label="破晓智能团队关东煮操作演示">
-      <source src="media/tianji-sharpa-oden.mp4" type="video/mp4">
-      您的浏览器不支持在线播放，请<a href="media/tianji-sharpa-oden.mp4">下载视频</a>观看。
-    </video>
-    <div class="video-meta"><span>02:01 · 1080p · 含音频</span><a href="media/tianji-sharpa-oden.mp4" download>下载演示视频</a></div>
-    <p class="details"><strong>实验平台</strong>　天机机械臂与 Sharpa 灵巧手。</p>
+  <main class="wrap" id="top">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">PHANES AI · AUTONOMOUS DEXTEROUS MANIPULATION</p>
+        <h1>破晓智能团队<span>灵巧手多任务模型自主推理演示</span></h1>
+      </div>
+      <div class="hero-meta">
+        <span class="pill pill--accent">模型自主推理</span>
+        <span class="pill">12 项真机任务</span>
+      </div>
+    </header>
+
+    <section class="theater" id="stage" aria-label="演示视频播放区">
+      <div class="player-card">
+        <div class="stage-wrap">
+          <video id="stageVideo" controls playsinline preload="metadata" poster="media/dex/blind-bottle.jpg" aria-label="破晓智能团队灵巧手操作演示">
+            <source id="stageSource" src="media/dex/blind-bottle.mp4" type="video/mp4">
+            您的浏览器不支持在线播放，请直接下载视频观看。
+          </video>
+        </div>
+        <div class="stage-bar">
+          <div class="stage-info">
+            <div class="stage-title-row">
+              <h2 class="stage-title">
+                <span class="stage-num" id="stageNum">01</span>
+                <span id="stageTitle">蒙眼抓瓶子</span>
+              </h2>
+              <span class="stage-cat" id="stageCat">触觉与力控</span>
+            </div>
+            <p class="stage-desc" id="stageDesc">视觉遮蔽下的纯触觉感知与抓取</p>
+          </div>
+          <div class="stage-actions">
+            <div class="ver-switch" id="verSwitch" role="group" aria-label="关东煮版本切换" hidden>
+              <button type="button" data-ver="studio" aria-pressed="true">摄影棚版 00:29</button>
+              <button type="button" data-ver="live" aria-pressed="false">现场完整版 02:01</button>
+            </div>
+            <button type="button" class="auto-btn" id="autoBtn" aria-pressed="true" title="当前视频播放结束后自动切换下一项">连播</button>
+            <span class="stage-dur" id="stageDur">00:08</span>
+            <a class="dl-link" id="stageDownload" href="media/dex/blind-bottle.mp4" download>下载视频</a>
+          </div>
+        </div>
+      </div>
+
+      <aside class="playlist" aria-label="任务播放列表">
+        <div class="playlist-head">
+          <strong>演示队列</strong>
+          <span id="playlistStatus">01 / 12</span>
+        </div>
+        <ul class="playlist-scroll" id="playlist"></ul>
+      </aside>
+    </section>
+
+    <section class="gallery-section" aria-label="全部任务一览">
+      <div class="gallery-head">
+        <h2>全部演示任务</h2>
+        <div class="filters" id="filters" role="group" aria-label="按操作能力筛选">
+          <button class="filter-btn" type="button" data-cat="all" aria-pressed="true">全部 (12)</button>
+          <button class="filter-btn" type="button" data-cat="tactile" aria-pressed="false">触觉与力控 (3)</button>
+          <button class="filter-btn" type="button" data-cat="inhand" aria-pressed="false">精密与手内操作 (3)</button>
+          <button class="filter-btn" type="button" data-cat="bimanual" aria-pressed="false">双手长程协同 (3)</button>
+          <button class="filter-btn" type="button" data-cat="sorting" aria-pressed="false">分拣与整理 (3)</button>
+        </div>
+      </div>
+      <div class="grid" id="gallery"></div>
+    </section>
+
+    <footer class="foot">
+      <div><strong>实验平台</strong>　天机机械臂与 Sharpa 灵巧手</div>
+      <div>破晓智能团队（Phanes AI）</div>
+    </footer>
   </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var CAT_LABELS = {
+        tactile: "触觉与力控",
+        inhand: "精密与手内操作",
+        bimanual: "双手长程协同",
+        sorting: "分拣与整理"
+      };
+
+      var TASKS = [
+        {
+          id: "blind-bottle",
+          title: "蒙眼抓瓶子",
+          desc: "视觉遮蔽下的纯触觉感知与抓取",
+          cat: "tactile",
+          src: "media/dex/blind-bottle.mp4",
+          poster: "media/dex/blind-bottle.jpg",
+          dur: "00:08",
+          muted: true
+        },
+        {
+          id: "potato-chip",
+          title: "轻捏薯片",
+          desc: "易碎薄片轻柔捏持与稳态保持",
+          cat: "tactile",
+          src: "media/dex/potato-chip.mp4",
+          poster: "media/dex/potato-chip.jpg",
+          dur: "00:07",
+          muted: true
+        },
+        {
+          id: "page-turn",
+          title: "翻书",
+          desc: "双手轻触搓分并连续翻动书页",
+          cat: "tactile",
+          src: "media/dex/page-turn.mp4",
+          poster: "media/dex/page-turn.jpg",
+          dur: "00:14",
+          muted: true
+        },
+        {
+          id: "cable-plug",
+          title: "插数据线",
+          desc: "细小接头对准接口精密插入",
+          cat: "inhand",
+          src: "media/dex/cable-plug.mp4",
+          poster: "media/dex/cable-plug.jpg",
+          dur: "00:13",
+          muted: true
+        },
+        {
+          id: "unscrew-cap",
+          title: "拧瓶盖",
+          desc: "双手持握瓶身与多指连续旋拧",
+          cat: "inhand",
+          src: "media/dex/unscrew-cap.mp4",
+          poster: "media/dex/unscrew-cap.jpg",
+          dur: "00:44",
+          muted: true
+        },
+        {
+          id: "remote-press",
+          title: "按遥控器",
+          desc: "单手掌内稳持与拇指独立按键",
+          cat: "inhand",
+          src: "media/dex/remote-press.mp4",
+          poster: "media/dex/remote-press.jpg",
+          dur: "00:15",
+          muted: true
+        },
+        {
+          id: "oden",
+          title: "关东煮",
+          desc: "持杯、挑串与盛装双手协同操作",
+          cat: "bimanual",
+          src: "media/dex/oden-studio.mp4",
+          poster: "media/dex/oden-studio.jpg",
+          dur: "00:29",
+          cardDur: "00:29 / 02:01",
+          muted: true,
+          versions: {
+            studio: {
+              src: "media/dex/oden-studio.mp4",
+              poster: "media/dex/oden-studio.jpg",
+              dur: "00:29",
+              muted: true
+            },
+            live: {
+              src: "media/tianji-sharpa-oden.mp4",
+              poster: "media/poster.jpg",
+              dur: "02:01",
+              muted: false
+            }
+          }
+        },
+        {
+          id: "burger-pack",
+          title: "汉堡锡纸打包",
+          desc: "多步折叠锡纸包裹汉堡并装入纸袋",
+          cat: "bimanual",
+          src: "media/dex/burger-pack.mp4",
+          poster: "media/dex/burger-pack.jpg",
+          dur: "01:53",
+          muted: true
+        },
+        {
+          id: "coffee-maker",
+          title: "操作咖啡机",
+          desc: "合盖、按键萃取与杯具协同配合",
+          cat: "bimanual",
+          src: "media/dex/coffee-maker.mp4",
+          poster: "media/dex/coffee-maker.jpg",
+          dur: "00:47",
+          muted: true
+        },
+        {
+          id: "color-blocks",
+          title: "分拣彩色方块",
+          desc: "多色小木块精细捏取与托盘归类",
+          cat: "sorting",
+          src: "media/dex/color-blocks.mp4",
+          poster: "media/dex/color-blocks.jpg",
+          dur: "00:26",
+          muted: true
+        },
+        {
+          id: "stack-cups",
+          title: "套叠彩色杯子",
+          desc: "双手协同抓取并依次套叠彩杯",
+          cat: "sorting",
+          src: "media/dex/stack-cups.mp4",
+          poster: "media/dex/stack-cups.jpg",
+          dur: "00:14",
+          muted: true
+        },
+        {
+          id: "trash-cleanup",
+          title: "清理桌面垃圾",
+          desc: "纸杯、纸盒与纸团拾取投放",
+          cat: "sorting",
+          src: "media/dex/trash-cleanup.mp4",
+          poster: "media/dex/trash-cleanup.jpg",
+          dur: "00:23",
+          muted: true
+        }
+      ];
+
+      var video = document.getElementById("stageVideo");
+      var stageNum = document.getElementById("stageNum");
+      var stageTitle = document.getElementById("stageTitle");
+      var stageCat = document.getElementById("stageCat");
+      var stageDesc = document.getElementById("stageDesc");
+      var stageDur = document.getElementById("stageDur");
+      var stageDownload = document.getElementById("stageDownload");
+      var verSwitch = document.getElementById("verSwitch");
+      var autoBtn = document.getElementById("autoBtn");
+      var playlistEl = document.getElementById("playlist");
+      var playlistStatus = document.getElementById("playlistStatus");
+      var galleryEl = document.getElementById("gallery");
+      var filtersEl = document.getElementById("filters");
+      var stageSection = document.getElementById("stage");
+
+      var curIndex = -1;
+      var curVer = "studio";
+      var autoNext = true;
+      var plButtons = [];
+      var cardButtons = [];
+
+      function pad(n) {
+        return String(n + 1).padStart(2, "0");
+      }
+
+      TASKS.forEach(function (t, i) {
+        var li = document.createElement("li");
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pl-btn";
+        btn.innerHTML =
+          '<span class="pl-thumb-wrap">' +
+            '<img class="pl-thumb" src="' + t.poster + '" alt="" loading="lazy">' +
+            '<span class="pl-idx">' + pad(i) + '</span>' +
+          '</span>' +
+          '<span class="pl-text">' +
+            '<b>' + t.title + (t.versions ? '<span class="pl-dual">双版本</span>' : '') + '</b>' +
+            '<small>' + t.desc + '</small>' +
+          '</span>' +
+          '<span class="pl-time">' + t.dur + '</span>';
+        btn.addEventListener("click", function () {
+          selectTask(i, { autoplay: true, ver: "studio", updateHash: true });
+        });
+        li.appendChild(btn);
+        playlistEl.appendChild(li);
+        plButtons.push(btn);
+
+        var card = document.createElement("button");
+        card.type = "button";
+        card.className = "card";
+        card.dataset.cat = t.cat;
+        card.innerHTML =
+          '<div class="card-media">' +
+            '<img src="' + t.poster + '" alt="' + t.title + '" loading="lazy">' +
+            '<span class="card-num">' + pad(i) + '</span>' +
+            '<span class="card-dur">' + (t.cardDur || t.dur) + '</span>' +
+          '</div>' +
+          '<div class="card-body">' +
+            '<div class="card-top">' +
+              '<b>' + t.title + '</b>' +
+              '<span class="card-cat">' + CAT_LABELS[t.cat] + '</span>' +
+            '</div>' +
+            '<small>' + t.desc + '</small>' +
+          '</div>';
+        card.addEventListener("click", function () {
+          selectTask(i, { autoplay: true, ver: "studio", updateHash: true });
+          stageSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+        galleryEl.appendChild(card);
+        cardButtons.push(card);
+      });
+
+      function applyMedia(src, poster, dur, muted, autoplay) {
+        video.pause();
+        video.poster = poster;
+        video.src = src;
+        video.muted = !!muted;
+        video.load();
+        stageDur.textContent = dur;
+        stageDownload.href = src;
+        if (autoplay) {
+          var p = video.play();
+          if (p && typeof p.catch === "function") {
+            p.catch(function () {
+              video.muted = true;
+              video.play().catch(function () {});
+            });
+          }
+        }
+      }
+
+      function scrollPlaylistTo(index, smooth) {
+        var btn = plButtons[index];
+        if (!btn) return;
+        var li = btn.parentElement || btn;
+        var behavior = smooth ? "smooth" : "auto";
+        if (playlistEl.scrollWidth > playlistEl.clientWidth + 4) {
+          var targetLeft = Math.max(0, li.offsetLeft - 8);
+          playlistEl.scrollTo({ left: targetLeft, behavior: behavior });
+        } else if (playlistEl.scrollHeight > playlistEl.clientHeight + 4) {
+          var top = li.offsetTop;
+          var bottom = top + li.offsetHeight;
+          var viewTop = playlistEl.scrollTop;
+          var viewBottom = viewTop + playlistEl.clientHeight;
+          if (top < viewTop + 6) {
+            playlistEl.scrollTo({ top: Math.max(0, top - 6), behavior: behavior });
+          } else if (bottom > viewBottom - 6) {
+            playlistEl.scrollTo({ top: bottom - playlistEl.clientHeight + 6, behavior: behavior });
+          }
+        }
+      }
+
+      function selectTask(index, opts) {
+        opts = opts || {};
+        var task = TASKS[index];
+        if (!task) return;
+        var ver = (task.versions && opts.ver && task.versions[opts.ver]) ? opts.ver : "studio";
+        var sameTask = (index === curIndex);
+        curIndex = index;
+        curVer = ver;
+
+        stageNum.textContent = pad(index);
+        stageTitle.textContent = task.title;
+        stageCat.textContent = CAT_LABELS[task.cat];
+        stageDesc.textContent = task.desc;
+        playlistStatus.textContent = pad(index) + " / " + pad(TASKS.length - 1);
+
+        plButtons.forEach(function (b, k) {
+          b.setAttribute("aria-current", String(k === index));
+          if (k !== index) b.style.setProperty("--prog", "0%");
+        });
+        cardButtons.forEach(function (c, k) {
+          c.setAttribute("aria-current", String(k === index));
+        });
+
+        if (opts.scrollList !== false) {
+          scrollPlaylistTo(index, !sameTask && opts.smoothList !== false);
+        }
+
+        if (task.versions) {
+          verSwitch.hidden = false;
+          stageDur.hidden = true;
+          Array.prototype.forEach.call(verSwitch.querySelectorAll("button"), function (vb) {
+            vb.setAttribute("aria-pressed", String(vb.dataset.ver === ver));
+          });
+          var vinfo = task.versions[ver];
+          applyMedia(vinfo.src, vinfo.poster, vinfo.dur, vinfo.muted, !!opts.autoplay);
+        } else {
+          verSwitch.hidden = true;
+          stageDur.hidden = false;
+          applyMedia(task.src, task.poster, task.dur, task.muted, !!opts.autoplay);
+        }
+
+        if (opts.updateHash) {
+          var hash = (task.id === "oden" && ver === "live") ? "#oden-live" : "#" + task.id;
+          if (history.replaceState) history.replaceState(null, "", hash);
+        }
+      }
+
+      verSwitch.addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-ver]");
+        if (!btn || curIndex < 0) return;
+        selectTask(curIndex, { autoplay: true, ver: btn.dataset.ver, updateHash: true, scrollList: false });
+      });
+
+      autoBtn.addEventListener("click", function () {
+        autoNext = !autoNext;
+        autoBtn.setAttribute("aria-pressed", String(autoNext));
+      });
+
+      video.addEventListener("timeupdate", function () {
+        if (curIndex < 0 || !video.duration) return;
+        var pct = Math.min(100, Math.max(0, (video.currentTime / video.duration) * 100));
+        plButtons[curIndex].style.setProperty("--prog", pct.toFixed(1) + "%");
+      });
+
+      video.addEventListener("ended", function () {
+        if (!autoNext) return;
+        selectTask((curIndex + 1) % TASKS.length, { autoplay: true, ver: "studio", updateHash: true });
+      });
+
+      filtersEl.addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-cat]");
+        if (!btn) return;
+        var cat = btn.dataset.cat;
+        Array.prototype.forEach.call(filtersEl.querySelectorAll("button"), function (fb) {
+          fb.setAttribute("aria-pressed", String(fb === btn));
+        });
+        cardButtons.forEach(function (card) {
+          card.hidden = (cat !== "all" && card.dataset.cat !== cat);
+        });
+      });
+
+      playlistEl.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowDown" && e.key !== "ArrowUp" && e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        e.preventDefault();
+        var delta = (e.key === "ArrowDown" || e.key === "ArrowRight") ? 1 : -1;
+        var next = (curIndex + delta + TASKS.length) % TASKS.length;
+        selectTask(next, { autoplay: true, ver: "studio", updateHash: true });
+        plButtons[next].focus();
+      });
+
+      function initFromHash() {
+        var raw = (location.hash || "").replace(/^#/, "");
+        if (raw === "oden-live") {
+          var odenIdx = TASKS.findIndex(function (t) { return t.id === "oden"; });
+          var targetOden = odenIdx >= 0 ? odenIdx : 0;
+          selectTask(targetOden, { autoplay: false, ver: "live", scrollList: targetOden > 0, smoothList: false });
+          return;
+        }
+        var idx = TASKS.findIndex(function (t) { return t.id === raw; });
+        var targetIdx = idx >= 0 ? idx : 0;
+        selectTask(targetIdx, { autoplay: false, ver: "studio", scrollList: targetIdx > 0, smoothList: false });
+      }
+
+      window.addEventListener("resize", function () {
+        if (curIndex >= 0) scrollPlaylistTo(curIndex, false);
+      });
+      window.addEventListener("hashchange", initFromHash);
+      initFromHash();
+    })();
+  </script>
 </body>
 </html>
