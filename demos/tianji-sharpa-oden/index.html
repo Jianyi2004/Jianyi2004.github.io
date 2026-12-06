@@ -394,145 +394,10 @@
     }
     .pl-btn[aria-current="true"] .pl-time { color: var(--accent); font-weight: 600; }
 
-    /* Gallery Section */
-    .gallery-section {
-      margin-top: 38px;
-      padding-top: 28px;
-      border-top: 1px solid var(--line);
-    }
-    .gallery-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px 20px;
-      margin-bottom: 18px;
-    }
-    .gallery-head h2 {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 620;
-      letter-spacing: -.015em;
-    }
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .filter-btn {
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--muted);
-      padding: 6px 13px;
-      border-radius: 999px;
-      font: 500 12.5px/1.1 var(--sans);
-      cursor: pointer;
-      transition: border-color .16s, background .16s, color .16s;
-    }
-    .filter-btn:hover { border-color: #c7c3b8; color: var(--ink); }
-    .filter-btn[aria-pressed="true"] {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: #fff;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-    .card {
-      padding: 0;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: var(--surface);
-      overflow: hidden;
-      text-align: left;
-      font: inherit;
-      color: inherit;
-      cursor: pointer;
-      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
-    }
-    .card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow);
-      border-color: #cbc7ba;
-    }
-    .card[aria-current="true"] {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 1px var(--accent), var(--shadow);
-    }
-    .card[hidden] { display: none; }
-    .card-media {
-      position: relative;
-      aspect-ratio: 16 / 9;
-      background: var(--stage);
-      overflow: hidden;
-    }
-    .card-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform .3s ease;
-    }
-    .card:hover .card-media img { transform: scale(1.028); }
-    .card-num {
-      position: absolute;
-      left: 10px;
-      top: 9px;
-      padding: 3px 7px;
-      border-radius: 6px;
-      background: rgba(7, 9, 13, .72);
-      color: rgba(255, 255, 255, .92);
-      font: 600 11px/1.1 var(--mono);
-      backdrop-filter: blur(4px);
-    }
-    .card-dur {
-      position: absolute;
-      right: 10px;
-      bottom: 8px;
-      padding: 3px 7px;
-      border-radius: 6px;
-      background: rgba(7, 9, 13, .74);
-      color: rgba(255, 255, 255, .86);
-      font: 500 11px/1.1 var(--mono);
-      font-variant-numeric: tabular-nums;
-      backdrop-filter: blur(4px);
-    }
-    .card-body {
-      padding: 11px 14px 13px;
-    }
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .card-body b {
-      font-size: 14.5px;
-      font-weight: 600;
-      line-height: 1.35;
-    }
-    .card-cat {
-      font-size: 11px;
-      color: var(--muted);
-      background: var(--surface-soft);
-      padding: 2px 7px;
-      border-radius: 5px;
-      white-space: nowrap;
-    }
-    .card-body small {
-      display: block;
-      margin-top: 3px;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
     /* Footer */
     .foot {
-      margin-top: 38px;
-      padding-top: 18px;
+      margin-top: 28px;
+      padding-top: 16px;
       border-top: 1px solid var(--line);
       display: flex;
       flex-wrap: wrap;
@@ -568,13 +433,11 @@
       }
       .pl-thumb-wrap { width: 68px; }
       .pl-time { display: none; }
-      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 560px) {
       .wrap { padding-top: 22px; padding-bottom: 34px; }
       .eyebrow { font-size: 10px; letter-spacing: .07em; }
-      .grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
       .stage-bar { padding: 12px 14px; }
       .stage-title { font-size: 15.5px; }
     }
@@ -631,19 +494,6 @@
         </div>
         <ul class="playlist-scroll" id="playlist"></ul>
       </aside>
-    </section>
-
-    <section class="gallery-section" aria-label="全部任务一览">
-      <div class="gallery-head">
-        <h2>全部演示任务</h2>
-        <div class="filters" id="filters" role="group" aria-label="按操作能力筛选">
-          <button class="filter-btn" type="button" data-cat="all" aria-pressed="true">全部 (10)</button>
-          <button class="filter-btn" type="button" data-cat="tactile" aria-pressed="false">精细力控与插拔 (3)</button>
-          <button class="filter-btn" type="button" data-cat="dexterous" aria-pressed="false">手内与双手协同 (4)</button>
-          <button class="filter-btn" type="button" data-cat="sorting" aria-pressed="false">桌面分拣与整理 (3)</button>
-        </div>
-      </div>
-      <div class="grid" id="gallery"></div>
     </section>
 
     <footer class="foot">
@@ -794,15 +644,11 @@
       var autoBtn = document.getElementById("autoBtn");
       var playlistEl = document.getElementById("playlist");
       var playlistStatus = document.getElementById("playlistStatus");
-      var galleryEl = document.getElementById("gallery");
-      var filtersEl = document.getElementById("filters");
-      var stageSection = document.getElementById("stage");
 
       var curIndex = -1;
       var curVer = "skewer";
       var autoNext = true;
       var plButtons = [];
-      var cardButtons = [];
 
       function pad(n) {
         return String(n + 1).padStart(2, "0");
@@ -829,30 +675,6 @@
         li.appendChild(btn);
         playlistEl.appendChild(li);
         plButtons.push(btn);
-
-        var card = document.createElement("button");
-        card.type = "button";
-        card.className = "card";
-        card.dataset.cat = t.cat;
-        card.innerHTML =
-          '<div class="card-media">' +
-            '<img src="' + t.poster + '" alt="' + t.title + '" loading="lazy">' +
-            '<span class="card-num">' + pad(i) + '</span>' +
-            '<span class="card-dur">' + (t.cardDur || t.dur) + '</span>' +
-          '</div>' +
-          '<div class="card-body">' +
-            '<div class="card-top">' +
-              '<b>' + t.title + '</b>' +
-              '<span class="card-cat">' + CAT_LABELS[t.cat] + '</span>' +
-            '</div>' +
-            '<small>' + t.desc + '</small>' +
-          '</div>';
-        card.addEventListener("click", function () {
-          selectTask(i, { autoplay: true, ver: "skewer", updateHash: true });
-          stageSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        });
-        galleryEl.appendChild(card);
-        cardButtons.push(card);
       });
 
       function applyMedia(src, poster, dur, muted, autoplay) {
@@ -913,9 +735,6 @@
           b.setAttribute("aria-current", String(k === index));
           if (k !== index) b.style.setProperty("--prog", "0%");
         });
-        cardButtons.forEach(function (c, k) {
-          c.setAttribute("aria-current", String(k === index));
-        });
 
         if (opts.scrollList !== false) {
           scrollPlaylistTo(index, !sameTask && opts.smoothList !== false);
@@ -963,18 +782,6 @@
       video.addEventListener("ended", function () {
         if (!autoNext) return;
         selectTask((curIndex + 1) % TASKS.length, { autoplay: true, ver: "skewer", updateHash: true });
-      });
-
-      filtersEl.addEventListener("click", function (e) {
-        var btn = e.target.closest("button[data-cat]");
-        if (!btn) return;
-        var cat = btn.dataset.cat;
-        Array.prototype.forEach.call(filtersEl.querySelectorAll("button"), function (fb) {
-          fb.setAttribute("aria-pressed", String(fb === btn));
-        });
-        cardButtons.forEach(function (card) {
-          card.hidden = (cat !== "all" && card.dataset.cat !== cat);
-        });
       });
 
       playlistEl.addEventListener("keydown", function (e) {
