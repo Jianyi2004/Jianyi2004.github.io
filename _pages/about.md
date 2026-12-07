@@ -38,7 +38,7 @@ My research interests include embodied intelligence, tactile dexterous manipulat
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">arXiv 2026</div><img src='images/TouchWorld.png' alt="TouchWorld predictive and reactive tactile manipulation framework" width="100%"></div></div>
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">arXiv 2026</div><img src='images/TouchWorld_arch.png' alt="TouchWorld architecture: a 1 Hz high-level planning layer with a subtask planner and tactile world model, a 10 Hz visuo-tactile goal-conditioned policy layer, and a 30 Hz reactive tactile refinement layer" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
 [TouchWorld: A Predictive and Reactive Tactile Foundation Model for Dexterous Manipulation](https://arxiv.org/pdf/2607.07287)
