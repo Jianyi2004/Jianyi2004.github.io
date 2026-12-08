@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="TouchWAM 触觉世界动作模型灵巧手多任务自主推理演示，涵盖关东煮、轻捏薯片、翻书、插数据线、拧瓶盖、按遥控器、操作咖啡机等10项真机操作任务。">
-  <title>TouchWAM 模型演示 · 灵巧手多任务自主推理</title>
+  <meta name="description" content="TouchWAM 触觉世界动作模型灵巧手多任务自主推理与仿真对比演示，涵盖关东煮、轻捏薯片（含碎裂触觉突变快速收紧反应）、蒙眼抓瓶子、夹蛋糕、裱蛋糕、叠汉堡等14项真机任务，以及四项仿真基准、统一表征消融与触觉反射仿真对比。">
+  <title>TouchWAM 模型演示 · 灵巧手多任务自主推理与仿真对比</title>
   <style>
     :root {
       color-scheme: light;
@@ -23,8 +23,8 @@
       --shadow: 0 1px 2px rgba(14, 18, 28, .04), 0 12px 32px -12px rgba(14, 18, 28, .08);
       --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", "Microsoft YaHei", sans-serif;
       --mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
-      --wrap: 1180px;
-      --gutter: clamp(16px, 3.6vw, 36px);
+      --wrap: 1240px;
+      --gutter: clamp(16px, 3.4vw, 36px);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -41,7 +41,7 @@
     .wrap {
       max-width: var(--wrap);
       margin: 0 auto;
-      padding: clamp(28px, 4.5vw, 52px) var(--gutter) 48px;
+      padding: clamp(28px, 4.2vw, 48px) var(--gutter) 52px;
     }
 
     /* Header */
@@ -74,7 +74,7 @@
     }
     h1 {
       margin: 0;
-      font-size: clamp(26px, 3.4vw, 38px);
+      font-size: clamp(26px, 3.2vw, 38px);
       line-height: 1.22;
       letter-spacing: -.025em;
       font-weight: 650;
@@ -82,7 +82,7 @@
     h1 span {
       display: block;
       margin-top: 4px;
-      font-size: .62em;
+      font-size: .6em;
       font-weight: 450;
       color: var(--muted);
       letter-spacing: -.01em;
@@ -104,7 +104,14 @@
       font-size: 12.5px;
       line-height: 1.2;
       color: var(--muted);
+      text-decoration: none;
       white-space: nowrap;
+      transition: border-color .16s, color .16s, background .16s;
+    }
+    a.pill:hover {
+      border-color: rgba(29, 92, 112, .35);
+      color: var(--accent);
+      background: var(--accent-soft);
     }
     .pill--accent {
       background: var(--accent-soft);
@@ -116,7 +123,7 @@
     /* Theater Stage + Playlist */
     .theater {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 344px;
+      grid-template-columns: minmax(0, 1fr) 356px;
       gap: 18px;
       align-items: stretch;
       scroll-margin-top: 20px;
@@ -154,7 +161,7 @@
       border-top: 1px solid var(--line);
       background: var(--surface);
     }
-    .stage-info { min-width: 0; }
+    .stage-info { min-width: 0; flex: 1 1 380px; }
     .stage-title-row {
       display: flex;
       flex-wrap: wrap;
@@ -185,8 +192,9 @@
       font-weight: 500;
     }
     .stage-desc {
-      margin: 3px 0 0;
+      margin: 4px 0 0;
       font-size: 13.5px;
+      line-height: 1.55;
       color: var(--muted);
     }
     .stage-actions {
@@ -196,6 +204,7 @@
       gap: 10px;
       font-size: 12.5px;
       color: var(--muted);
+      flex-shrink: 0;
     }
     .stage-dur {
       font-family: var(--mono);
@@ -316,9 +325,7 @@
       overflow: hidden;
       transition: background .16s, border-color .16s;
     }
-    .pl-btn:hover {
-      background: var(--paper);
-    }
+    .pl-btn:hover { background: var(--paper); }
     .pl-btn[aria-current="true"] {
       background: var(--accent-soft);
       border-color: rgba(29, 92, 112, .24);
@@ -394,9 +401,313 @@
     }
     .pl-btn[aria-current="true"] .pl-time { color: var(--accent); font-weight: 600; }
 
+    /* Research Comparison Sections */
+    .sec {
+      margin-top: clamp(36px, 5vw, 52px);
+      scroll-margin-top: 22px;
+    }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px 24px;
+      margin-bottom: 16px;
+    }
+    .sec-kicker {
+      margin: 0 0 4px;
+      font: 600 11px/1.2 var(--mono);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .sec-title {
+      margin: 0;
+      font-size: clamp(19px, 2.2vw, 24px);
+      line-height: 1.3;
+      font-weight: 640;
+      letter-spacing: -.015em;
+    }
+    .sec-sub {
+      margin: 5px 0 0;
+      max-width: 780px;
+      font-size: 13.8px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .sec-hint {
+      font-size: 12px;
+      color: var(--faint);
+      white-space: nowrap;
+    }
+
+    .fig-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: clamp(14px, 2vw, 20px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .fig-card + .fig-grid,
+    .fig-grid + .fig-grid,
+    .fig-grid + .fig-card {
+      margin-top: 16px;
+    }
+    .fig-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 12px;
+    }
+    .fig-head h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 620;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+    .fig-badge {
+      font: 500 11.5px/1 var(--mono);
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .fig-media {
+      position: relative;
+      display: block;
+      width: 100%;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid rgba(20, 23, 31, .06);
+      cursor: zoom-in;
+      padding: 0;
+    }
+    .fig-media img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .fig-cap {
+      margin: 0;
+      font-size: 12.8px;
+      line-height: 1.58;
+      color: var(--muted);
+    }
+    .fig-cap strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .fig-grid {
+      display: grid;
+      gap: 16px;
+    }
+    .fig-grid--2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .fig-grid--3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* Tactile Reflex Featured Stage + 5-GIF Row */
+    .reflex-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: clamp(14px, 2vw, 20px);
+    }
+    .reflex-stage {
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #0b0d11;
+      border: 1px solid rgba(20, 23, 31, .14);
+      margin-bottom: 12px;
+    }
+    .reflex-stage-media {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: #0b0d11;
+      cursor: zoom-in;
+    }
+    .reflex-stage-media img {
+      display: block;
+      width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      margin: 0 auto;
+    }
+    .reflex-stage-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding: 10px 14px;
+      background: var(--surface-soft);
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .reflex-stage-bar strong {
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 620;
+      margin-right: 8px;
+    }
+    .reflex-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .reflex-item {
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: #0f1217;
+      overflow: hidden;
+      padding: 0;
+      text-align: left;
+      color: #f3f5f8;
+      font: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform .16s, border-color .16s, box-shadow .16s;
+    }
+    .reflex-item:hover {
+      transform: translateY(-2px);
+      border-color: rgba(29, 92, 112, .55);
+      box-shadow: 0 8px 20px -10px rgba(14, 18, 28, .22);
+    }
+    .reflex-item[aria-current="true"] {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(29, 92, 112, .16);
+    }
+    .reflex-item[aria-current="true"] .reflex-meta {
+      background: var(--accent-soft);
+    }
+    .reflex-item img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 960 / 321;
+      object-fit: cover;
+      background: #0b0d11;
+    }
+    .reflex-meta {
+      padding: 8px 10px 9px;
+      background: var(--surface);
+      color: var(--ink);
+      border-top: 1px solid var(--line);
+      width: 100%;
+    }
+    .reflex-meta b {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .reflex-meta b span {
+      font: 500 10.5px/1 var(--mono);
+      color: var(--accent);
+    }
+    .reflex-meta small {
+      display: block;
+      margin-top: 2px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+    .reflex-note {
+      margin: 12px 0 0;
+      font-size: 12.8px;
+      line-height: 1.58;
+      color: var(--muted);
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(10, 13, 19, .82);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(14px, 3vw, 36px);
+    }
+    .lightbox[hidden] { display: none; }
+    .lightbox-box {
+      position: relative;
+      max-width: min(1120px, 96vw);
+      max-height: 92vh;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 14px 16px 16px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, .38);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .lightbox-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .lightbox-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .lightbox-close {
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font: 500 12.5px/1.3 var(--sans);
+      cursor: pointer;
+    }
+    .lightbox-img-wrap {
+      overflow: auto;
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-img-wrap img {
+      display: block;
+      max-width: 100%;
+      max-height: 76vh;
+      width: auto;
+      height: auto;
+    }
+    .lightbox-cap {
+      margin: 0;
+      font-size: 12.8px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
     /* Footer */
     .foot {
-      margin-top: 28px;
+      margin-top: 38px;
       padding-top: 16px;
       border-top: 1px solid var(--line);
       display: flex;
@@ -413,6 +724,12 @@
       outline-offset: 2px;
     }
 
+    @media (max-width: 1040px) {
+      .reflex-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
     @media (max-width: 960px) {
       .theater { grid-template-columns: minmax(0, 1fr); }
       .playlist { min-height: 0; }
@@ -425,7 +742,7 @@
         gap: 8px;
         scroll-snap-type: x mandatory;
       }
-      .playlist-scroll li { flex: none; width: 228px; scroll-snap-align: start; }
+      .playlist-scroll li { flex: none; width: 234px; scroll-snap-align: start; }
       .pl-btn {
         grid-template-columns: 68px minmax(0, 1fr);
         border-color: var(--line);
@@ -433,6 +750,12 @@
       }
       .pl-thumb-wrap { width: 68px; }
       .pl-time { display: none; }
+      .fig-grid--2, .fig-grid--3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .reflex-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     @media (max-width: 560px) {
@@ -440,6 +763,9 @@
       .eyebrow { font-size: 10px; letter-spacing: .07em; }
       .stage-bar { padding: 12px 14px; }
       .stage-title { font-size: 15.5px; }
+      .reflex-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
     }
   </style>
 </head>
@@ -448,12 +774,13 @@
     <header class="hero">
       <div>
         <p class="eyebrow">TOUCHWAM · AUTONOMOUS DEXTEROUS MANIPULATION</p>
-        <h1>TouchWAM 模型演示<span>灵巧手多任务自主推理</span></h1>
+        <h1>TouchWAM 模型演示<span>灵巧手多任务真机操作、触觉突变反射与仿真对比</span></h1>
       </div>
-      <div class="hero-meta">
-        <span class="pill pill--accent">模型自主推理</span>
-        <span class="pill">10 项真机任务</span>
-      </div>
+      <nav class="hero-meta" aria-label="页面分区导航">
+        <a class="pill pill--accent" href="#stage">14 项真机任务</a>
+        <a class="pill" href="#sim-benchmarks">仿真基准与消融对比</a>
+        <a class="pill" href="#reflex">触觉反射动图对比</a>
+      </nav>
     </header>
 
     <section class="theater" id="stage" aria-label="演示视频播放区">
@@ -490,24 +817,226 @@
       <aside class="playlist" aria-label="任务播放列表">
         <div class="playlist-head">
           <strong>演示队列</strong>
-          <span id="playlistStatus">01 / 10</span>
+          <span id="playlistStatus">01 / 14</span>
         </div>
         <ul class="playlist-scroll" id="playlist"></ul>
       </aside>
     </section>
 
+    <section class="sec" id="sim-benchmarks" aria-labelledby="simHeading">
+      <div class="sec-head">
+        <div>
+          <p class="sec-kicker">SIMULATION BENCHMARKS &amp; UNIFIED REPRESENTATION</p>
+          <h2 class="sec-title" id="simHeading">仿真基准与跨本体统一表征对比实验</h2>
+          <p class="sec-sub">通过 67 个触觉功能分区统一编码、单手 24 维解剖关节槽位与统一机械臂基座增量坐标系，TouchWAM 在 8,048 小时跨设备语料上实现联合预训练，在四项公开仿真基准与十项真机评测中均取得领先性能。</p>
+        </div>
+        <span class="sec-hint">点击任意图表可放大查看</span>
+      </div>
+
+      <article class="fig-card">
+        <div class="fig-head">
+          <h3>四项公开灵巧操作仿真基准平均任务成功率对比（95 项任务）</h3>
+          <span class="fig-badge">4 Benchmarks · #1 Across All</span>
+        </div>
+        <button type="button" class="fig-media" data-zoom="media/sim/fig_sim_benchmarks_paperstyle.png" data-title="四项公开灵巧操作仿真基准平均成功率对比" data-cap="HandsOn Core-50（43.0%，+13.9）、Bench2Dex（69.3%，+3.9；纯视觉通道 63.9%）、UniVTAC（93.0%，+2.7）与 DexJoCo（80.4%，+15.1）。*Bench2Dex 中 GPT-6 Astra（虚线柱）仅在无扰动（Full）单通道及 10 倍步数预算下评测，其余方法均为标准四通道均值。">
+          <img src="media/sim/fig_sim_benchmarks_paperstyle.png" alt="四项仿真基准平均任务成功率对比柱状图" loading="lazy">
+        </button>
+        <p class="fig-cap"><strong>四项仿真基准全面第一：</strong>在 HandsOn Core-50（50 项任务）、Bench2Dex（26 项视触觉双手任务）、UniVTAC（8 项视触觉精细任务）与 DexJoCo（11 项随机物体任务）上分别领先最强基线 <strong>+13.9</strong>、<strong>+3.9</strong>、<strong>+2.7</strong> 与 <strong>+15.1</strong> 个百分点。*注：Bench2Dex 中 GPT-6 Astra（虚线柱）仅在无扰动单通道及 10 倍步数预算下评测，其余方法均为标准四通道均值。</p>
+      </article>
+
+      <div class="fig-grid fig-grid--2">
+        <article class="fig-card">
+          <div class="fig-head">
+            <h3>有触觉与纯视觉部署对比汇总</h3>
+            <span class="fig-badge">Vision-Only +12.1 pts</span>
+          </div>
+          <button type="button" class="fig-media" data-zoom="media/sim/fig_sim_summary_horizontal.png" data-title="四项仿真基准及纯视觉通道领先幅度汇总" data-cap="除接入触觉传感器的策略总榜第一（69.3%）外，仅输入视觉与本体状态的 TouchWAM（Vision-Only）在 Bench2Dex 上亦达 63.9%，领先最强纯视觉基线 WorldScape 2.5（51.8%）12.1 个百分点。">
+            <img src="media/sim/fig_sim_summary_horizontal.png" alt="四项仿真基准与纯视觉通道领先幅度横向对比图" loading="lazy">
+          </button>
+          <p class="fig-cap">预训练阶段的触觉联合建模同样显著改善纯视觉推理：在无触觉传感器的 Bench2Dex 纯视觉评测中达 <strong>63.9%</strong>，超最强纯视觉对照 WorldScape 2.5（51.8%）<strong>12.1</strong> 个百分点。</p>
+        </article>
+
+        <article class="fig-card">
+          <div class="fig-head">
+            <h3>未见灵巧手（Orca / RH5DG2）少样本仿真迁移</h3>
+            <span class="fig-badge">30 Demos &gt; Native 50 Demos</span>
+          </div>
+          <button type="button" class="fig-media" data-zoom="media/sim/fig_newhand.png" data-title="未见灵巧手（Orca 与 RH5DG2）少样本仿真适配对比" data-cap="在预训练未见过的 Orca（配 Franka）与 RH5DG2（配 UR5）两款灵巧手、四项仿真任务上，统一表征每项任务仅用 30 条示范即达 57.5% 平均成功率，以少 40% 的微调数据超越原始格式 50 条示范（51.0%）。">
+            <img src="media/sim/fig_newhand.png" alt="未见灵巧手 Orca 与 RH5DG2 少样本微调成功率对比曲线" loading="lazy">
+          </button>
+          <p class="fig-cap">在预训练未见过的 Orca 与 RH5DG2 两款灵巧手四项仿真任务上，统一表示仅用 <strong>30 条</strong>示范即达 <strong>57.5%</strong>，以少 <strong>40%</strong> 的微调数据超过原始格式 50 条示范（51.0%）<strong>6.5</strong> 个百分点。</p>
+        </article>
+
+        <article class="fig-card">
+          <div class="fig-head">
+            <h3>100 至 8,048 小时跨本体预训练规模效应对比</h3>
+            <span class="fig-badge">Unification Unlocks Scale</span>
+          </div>
+          <button type="button" class="fig-media" data-zoom="media/sim/fig_scaling_single.png" data-title="不同预训练数据规模下统一表征与非统一表征对比" data-cap="随预训练语料从 100 小时扩展至 8,048 小时，统一表征持续降低末端与灵巧手关节预测误差（灵巧手关节 MSE 降低 32%~35%），下游任务成功率较非统一表征提升 +9.8 至 +22.1 个百分点。">
+            <img src="media/sim/fig_scaling_single.png" alt="100至8048小时预训练数据规模效应对比曲线" loading="lazy">
+          </button>
+          <p class="fig-cap">随预训练语料扩展至 <strong>8,048 小时</strong>，统一格式持续兑现数据规模收益，灵巧手关节验证误差降低 <strong>32%–35%</strong>，下游成功率较非统一格式最高提升 <strong>+22.1</strong> 个百分点。</p>
+        </article>
+
+        <article class="fig-card">
+          <div class="fig-head">
+            <h3>跨传感器统一触觉编码器线性读出迁移</h3>
+            <span class="fig-badge">Cross-Sensor r = 0.99</span>
+          </div>
+          <button type="button" class="fig-media" data-zoom="media/sim/fig_encoder_eval.png" data-title="跨传感器统一触觉编码器物理量线性读出迁移" data-cap="冻结编码器并在单一传感器上拟合线性读出头后，直接跨设备预测另一传感器的接触力与接触位置，相关性达 0.991–0.998（未见传感器达 0.87–0.98），显著优于 FTP-1 与 LingBot-Touch。">
+            <img src="media/sim/fig_encoder_eval.png" alt="跨传感器统一触觉编码线性读出相关性对比图" loading="lazy">
+          </button>
+          <p class="fig-cap">冻结编码器后仅用单一线性读出头即可同时解码形变传感器与压力手套的接触力幅及位置（跨设备相关性 <strong>0.99</strong>，未见传感器最高 <strong>0.98</strong>），优于 FTP-1 与 LingBot-Touch。</p>
+        </article>
+      </div>
+
+      <div class="fig-grid fig-grid--3">
+        <article class="fig-card">
+          <div class="fig-head">
+            <h3>统一触觉编码 vs. 独立传感器编码</h3>
+          </div>
+          <button type="button" class="fig-media" data-zoom="media/sim/gif_tactile_encoder.gif" data-title="统一触觉编码器 vs. 独立传感器编码器" data-cap="将视触觉图像、指尖形变图与压阻阵列按 67 个解剖功能分区对齐到共享接触隐空间。">
+            <img src="media/sim/gif_tactile_encoder.gif" alt="统一触觉编码器与独立传感器编码器对比动图" loading="lazy">
+          </button>
+          <p class="fig-cap">67 个触觉功能分区将视触觉、形变与压力阵列对齐至同一接触表征空间。</p>
+        </article>
+
+        <article class="fig-card">
+          <div class="fig-head">
+            <h3>厂商原始关节顺序 vs. 统一关节映射</h3>
+          </div>
+          <button type="button" class="fig-media" data-zoom="media/sim/gif_hand_joint_mapping.gif" data-title="厂商原始关节顺序（上）vs. TouchWAM 统一关节映射（下）" data-cap="单手 24 维解剖功能槽位使同一动作序列在 Sharpa、DexHand021、Orca、RH56DFX、Schunk 等异构灵巧手上产生一致手势。">
+            <img src="media/sim/gif_hand_joint_mapping.gif" alt="厂商原始关节顺序与统一关节映射对比动图" loading="lazy">
+          </button>
+          <p class="fig-cap">单手 24 维解剖功能槽位使同一动作指令在不同构型灵巧手上执行一致手势。</p>
+        </article>
+
+        <article class="fig-card">
+          <div class="fig-head">
+            <h3>数据集原始坐标系 vs. 统一基座坐标系</h3>
+          </div>
+          <button type="button" class="fig-media" data-zoom="media/sim/gif_arm_coordinate_frame.gif" data-title="数据集原始坐标系（上）vs. TouchWAM 统一基座坐标系（下）" data-cap="统一机械臂基座坐标系（前-左-上）消除不同数据集坐标轴定义差异，使同一末端位移向量驱动各机械臂沿一致物理方向运动。">
+            <img src="media/sim/gif_arm_coordinate_frame.gif" alt="数据集原始坐标系与统一基座坐标系对比动图" loading="lazy">
+          </button>
+          <p class="fig-cap">统一基座增量坐标系消除各数据集轴向差异，跨机械臂共享运动学先验。</p>
+        </article>
+      </div>
+
+      <div class="fig-grid fig-grid--2">
+        <article class="fig-card">
+          <div class="fig-head">
+            <h3>十项真机任务完整成功率定量对比（520 次试验）</h3>
+            <span class="fig-badge">60.1% Avg · #1 on All 10</span>
+          </div>
+          <button type="button" class="fig-media" data-zoom="media/sim/fig_real_tasks_table.png" data-title="十项真机灵巧操作任务完整成功率对比（520 次试验）" data-cap="涵盖接触敏感、目标导向、语言条件与长程操作四大类共 10 项真机任务（总计 520 次评测），TouchWAM 平均完整任务成功率达 60.1%，全面超越 OpenWAM（45.8%）、LT+LingBot-VLA（22.8%）、Spark-0（20.3%）、GR00T N1.7（17.2%）与 π0.5（12.5%）。">
+            <img src="media/sim/fig_real_tasks_table.png" alt="十项真机任务完整成功率对比表格" loading="lazy">
+          </button>
+          <p class="fig-cap">在接触敏感、目标导向、语言条件与长程操作 10 项真机任务共 520 次试验中，TouchWAM 平均成功率达 <strong>60.1%</strong>（最强基线 OpenWAM 为 45.8%）。</p>
+        </article>
+
+        <article class="fig-card">
+          <div class="fig-head">
+            <h3>四项接触敏感任务实时触觉消融对比（80 次试验）</h3>
+            <span class="fig-badge">35.0% → 48.8% (+9 Trials)</span>
+          </div>
+          <button type="button" class="fig-media" data-zoom="media/sim/fig_real_touch_table12.png" data-title="四项接触敏感真机任务实时触觉消融对比" data-cap="在按遥控器、拧药瓶盖、翻书与转移蛋糕四项接触敏感任务（每项 20 次、共 80 次试验）中，同一模型接入实时指尖触觉读数后成功次数由屏蔽读数的 30/80（37.5%）与无触觉训练的 28/80（35.0%）提升至 39/80（48.8%）。">
+            <img src="media/sim/fig_real_touch_table12.png" alt="四项接触敏感真机任务实时触觉消融柱状图" loading="lazy">
+          </button>
+          <p class="fig-cap">在按遥控器、拧药瓶盖、翻书与转移蛋糕四项接触敏感任务上，接入实时指尖触觉使成功率由无触觉的 <strong>35.0%</strong>（28/80）跃升至 <strong>48.8%</strong>（39/80）。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec" id="reflex" aria-labelledby="reflexHeading">
+      <div class="sec-head">
+        <div>
+          <p class="sec-kicker">TACTILE REFLEX · PREDICTED VS. MEASURED CONTACT</p>
+          <h2 class="sec-title" id="reflexHeading">触觉突变反射仿真对比（Without Reflex vs. With Reflex）</h2>
+          <p class="sec-sub">与真机“轻捏薯片”在碎裂瞬间的快速收紧反应一致，触觉反射模块实时比对模型预测的接触潜变量（Predicted）与指尖实测信号（Measured）：当外力推撞或脆性断裂导致接触信号突变偏离预期时，手指在毫秒级周期内即时收紧防滑并触发提前重规划。</p>
+        </div>
+        <span class="sec-hint">点击下方任一物体切换主视图 · 点击主视图放大</span>
+      </div>
+
+      <div class="reflex-panel">
+        <div class="reflex-stage">
+          <button type="button" class="reflex-stage-media" id="reflexStageZoom" data-zoom="media/reflex/reflex_rubiks_cube.gif" data-title="触觉反射仿真对比：三阶魔方" data-cap="受到相同推力扰动时，关闭触觉反射（左）魔方滑落（Lost）；开启触觉反射（右）检测到实测与预测触觉偏差后即时收紧握稳（Held）。">
+            <img id="reflexStageImg" src="media/reflex/reflex_rubiks_cube.gif" alt="触觉反射仿真对比主视图">
+          </button>
+          <div class="reflex-stage-bar">
+            <div><strong id="reflexStageTitle">三阶魔方</strong><span id="reflexStageCap">受到相同推力扰动时，关闭触觉反射（左）魔方滑落（Lost）；开启触觉反射（右）检测到实测与预测触觉偏差后即时收紧握稳（Held）。</span></div>
+          </div>
+        </div>
+
+        <div class="reflex-row" id="reflexRow">
+          <button type="button" class="reflex-item" aria-current="true" data-reflex-src="media/reflex/reflex_rubiks_cube.gif" data-reflex-name="三阶魔方" data-reflex-title="触觉反射仿真对比：三阶魔方" data-reflex-cap="受到相同推力扰动时，关闭触觉反射（左）魔方滑落（Lost）；开启触觉反射（右）检测到实测与预测触觉偏差后即时收紧握稳（Held）。">
+            <img src="media/reflex/reflex_rubiks_cube.gif" alt="三阶魔方触觉反射对比动图" loading="lazy">
+            <span class="reflex-meta">
+              <b>三阶魔方<span>Lost → Held</span></b>
+              <small>刚性方体推撞滑移即时收紧</small>
+            </span>
+          </button>
+
+          <button type="button" class="reflex-item" aria-current="false" data-reflex-src="media/reflex/reflex_egg.gif" data-reflex-name="易碎鸡蛋" data-reflex-title="触觉反射仿真对比：易碎鸡蛋" data-reflex-cap="在保持轻柔捏持避免捏碎鸡蛋的前提下，开启触觉反射（右）在检测到接触骤降瞬间适度收紧手指防止鸡蛋滑落。">
+            <img src="media/reflex/reflex_egg.gif" alt="鸡蛋触觉反射对比动图" loading="lazy">
+            <span class="reflex-meta">
+              <b>易碎鸡蛋<span>Lost → Held</span></b>
+              <small>轻柔力控下接触骤变防滑</small>
+            </span>
+          </button>
+
+          <button type="button" class="reflex-item" aria-current="false" data-reflex-src="media/reflex/reflex_boba_tea.gif" data-reflex-name="珍珠奶茶" data-reflex-title="触觉反射仿真对比：珍珠奶茶" data-reflex-cap="装满液体的杯体受扰下滑时，关闭触觉反射（左）杯体跌落泼洒；开启触觉反射（右）依据指尖偏差迅速补足握持力稳住杯身。">
+            <img src="media/reflex/reflex_boba_tea.gif" alt="珍珠奶茶触觉反射对比动图" loading="lazy">
+            <span class="reflex-meta">
+              <b>珍珠奶茶<span>Lost → Held</span></b>
+              <small>重载杯体受扰防跌落泼洒</small>
+            </span>
+          </button>
+
+          <button type="button" class="reflex-item" aria-current="false" data-reflex-src="media/reflex/reflex_silken_tofu.gif" data-reflex-name="软质嫩豆腐" data-reflex-title="触觉反射仿真对比：软质嫩豆腐" data-reflex-cap="极软易损物体需维持低接触压力，开启触觉反射（右）仅在检测到滑脱趋势时进行受限幅度的快速增力补偿。">
+            <img src="media/reflex/reflex_silken_tofu.gif" alt="嫩豆腐触觉反射对比动图" loading="lazy">
+            <span class="reflex-meta">
+              <b>软质嫩豆腐<span>Lost → Held</span></b>
+              <small>低压力保持与受限增力防脱</small>
+            </span>
+          </button>
+
+          <button type="button" class="reflex-item" aria-current="false" data-reflex-src="media/reflex/reflex_gacha_capsule.gif" data-reflex-name="光滑扭蛋胶囊" data-reflex-title="触觉反射仿真对比：光滑扭蛋胶囊" data-reflex-cap="低摩擦光滑曲面胶囊极易弹滑脱手，开启触觉反射（右）在滑移初段即根据触觉残差闭合指节包络锁稳。">
+            <img src="media/reflex/reflex_gacha_capsule.gif" alt="扭蛋胶囊触觉反射对比动图" loading="lazy">
+            <span class="reflex-meta">
+              <b>光滑扭蛋胶囊<span>Lost → Held</span></b>
+              <small>低摩擦曲面滑移即时锁稳</small>
+            </span>
+          </button>
+        </div>
+        <p class="reflex-note">注：每组动图左侧为关闭触觉反射（Without reflex），右侧为开启触觉反射（With reflex）；左下角小窗实时对比模型预测接触分布（Predicted）与指尖实测分布（Measured）。</p>
+      </div>
+    </section>
+
     <footer class="foot">
-      <div><strong>实验平台</strong>　天机机械臂与 Sharpa 灵巧手</div>
-      <div>TouchWAM 模型真机演示</div>
+      <div><strong>实验平台</strong>　天机双臂机器人与 Sharpa 多指触觉灵巧手</div>
+      <div>TouchWAM 触觉世界动作模型演示（真机操作 · 触觉反射 · 仿真基准）</div>
     </footer>
   </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="lightbox-box">
+      <div class="lightbox-top">
+        <h3 class="lightbox-title" id="lightboxTitle">图表预览</h3>
+        <button type="button" class="lightbox-close" id="lightboxClose">关闭 Esc</button>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img id="lightboxImg" src="" alt="">
+      </div>
+      <p class="lightbox-cap" id="lightboxCap"></p>
+    </div>
+  </div>
 
   <script>
     (function () {
       "use strict";
 
       var CAT_LABELS = {
-        tactile: "精细力控与插拔",
+        tactile: "精细力控与触觉感知",
         dexterous: "手内与双手协同",
         sorting: "桌面分拣与整理"
       };
@@ -516,12 +1045,12 @@
         {
           id: "oden",
           title: "关东煮",
+          shortDesc: "持杯挑串盛装与自然语言点单交互",
           desc: "持杯挑串盛装与自然语言点单交互",
           cat: "dexterous",
           src: "media/dex/oden-studio.mp4",
           poster: "media/dex/oden-studio.jpg",
           dur: "00:29",
-          cardDur: "00:29 / 02:01",
           dualBadge: "含点单交互",
           muted: true,
           versions: {
@@ -544,7 +1073,8 @@
         {
           id: "potato-chip",
           title: "轻捏薯片",
-          desc: "易碎薄片轻柔捏持与稳态保持",
+          shortDesc: "薄片轻柔稳持，碎裂触觉突变快速捏紧",
+          desc: "易碎薄片轻柔捏持与稳态保持；当薯片碎裂导致指尖触觉信号发生突变时，手指触发毫秒级反射快速捏紧稳住残片",
           cat: "tactile",
           src: "media/dex/potato-chip.mp4",
           poster: "media/dex/potato-chip.jpg",
@@ -552,9 +1082,21 @@
           muted: true
         },
         {
+          id: "blind-bottle",
+          title: "蒙眼抓瓶子",
+          shortDesc: "遮挡视觉仅凭指掌触觉接触定位稳抓",
+          desc: "头部视觉完全遮挡条件下，仅凭灵巧手指尖与掌面触觉接触感知定位水瓶并顺应包络稳抓",
+          cat: "tactile",
+          src: "media/dex/blind-bottle.mp4",
+          poster: "media/dex/blind-bottle.jpg",
+          dur: "00:08",
+          muted: true
+        },
+        {
           id: "page-turn",
           title: "翻书",
-          desc: "双手轻触搓分并连续翻动书页",
+          shortDesc: "双手轻触搓分并连续翻动书页",
+          desc: "双手轻触搓分单页并连续稳定翻动书页",
           cat: "tactile",
           src: "media/dex/page-turn.mp4",
           poster: "media/dex/page-turn.jpg",
@@ -564,7 +1106,8 @@
         {
           id: "cable-plug",
           title: "插数据线",
-          desc: "细小接头对准接口精密插入",
+          shortDesc: "细小接头对准接口精密插入",
+          desc: "细小接头对准接口并在接触引导下精密插入",
           cat: "tactile",
           src: "media/dex/cable-plug.mp4",
           poster: "media/dex/cable-plug.jpg",
@@ -572,9 +1115,32 @@
           muted: true
         },
         {
+          id: "cake-tongs",
+          title: "夹蛋糕",
+          shortDesc: "灵巧手持食品夹轻柔夹取甜点摆台",
+          desc: "单手精细操控食品夹轻柔夹取易碎甜点，左手协同稳固多层甜品台并准确摆放",
+          cat: "tactile",
+          src: "media/dex/cake-tongs.mp4",
+          poster: "media/dex/cake-tongs.jpg",
+          dur: "00:25",
+          muted: true
+        },
+        {
+          id: "cake-decor",
+          title: "裱蛋糕",
+          shortDesc: "挤奶油裱花装饰并捏取草莓点缀",
+          desc: "右手持握软质裱花袋连续挤压奶油装饰并归位，左手轻柔捏取草莓完成蛋糕顶部点缀",
+          cat: "dexterous",
+          src: "media/dex/cake-decor.mp4",
+          poster: "media/dex/cake-decor.jpg",
+          dur: "00:36",
+          muted: true
+        },
+        {
           id: "unscrew-cap",
           title: "拧瓶盖",
-          desc: "双手持握瓶身与多指连续旋拧",
+          shortDesc: "双手持握瓶身与多指连续旋拧",
+          desc: "双手持握瓶身与多指连续协同旋拧开盖",
           cat: "dexterous",
           src: "media/dex/unscrew-cap.mp4",
           poster: "media/dex/unscrew-cap.jpg",
@@ -584,7 +1150,8 @@
         {
           id: "remote-press",
           title: "按遥控器",
-          desc: "单手掌内稳持与拇指独立按键",
+          shortDesc: "单手掌内稳持与拇指独立按键",
+          desc: "单手拾取并在掌内稳持遥控器，拇指独立精准按键调温",
           cat: "dexterous",
           src: "media/dex/remote-press.mp4",
           poster: "media/dex/remote-press.jpg",
@@ -594,7 +1161,8 @@
         {
           id: "coffee-maker",
           title: "操作咖啡机",
-          desc: "合盖、按键萃取与杯具协同配合",
+          shortDesc: "合盖、按键萃取与杯具协同配合",
+          desc: "放胶囊、合盖锁紧、按键萃取与杯具接取长程协同配合",
           cat: "dexterous",
           src: "media/dex/coffee-maker.mp4",
           poster: "media/dex/coffee-maker.jpg",
@@ -602,9 +1170,21 @@
           muted: true
         },
         {
+          id: "burger-pack",
+          title: "叠汉堡",
+          shortDesc: "双手协同折叠锡纸包裹汉堡并装袋",
+          desc: "双手协同折叠锡纸包裹汉堡、压紧封口并平稳装入纸袋",
+          cat: "dexterous",
+          src: "media/dex/burger-pack.mp4",
+          poster: "media/dex/burger-pack.jpg",
+          dur: "01:53",
+          muted: true
+        },
+        {
           id: "color-blocks",
           title: "分拣彩色方块",
-          desc: "多色小木块精细捏取与托盘归类",
+          shortDesc: "多色小木块精细捏取与托盘归类",
+          desc: "多色小木块精细捏取与对应托盘归类",
           cat: "sorting",
           src: "media/dex/color-blocks.mp4",
           poster: "media/dex/color-blocks.jpg",
@@ -614,7 +1194,8 @@
         {
           id: "stack-cups",
           title: "套叠彩色杯子",
-          desc: "双手协同抓取并依次套叠彩杯",
+          shortDesc: "双手协同抓取并依次套叠彩杯",
+          desc: "双手协同抓取并依次套叠多个彩色杯子",
           cat: "sorting",
           src: "media/dex/stack-cups.mp4",
           poster: "media/dex/stack-cups.jpg",
@@ -624,7 +1205,8 @@
         {
           id: "trash-cleanup",
           title: "清理桌面垃圾",
-          desc: "纸杯、纸盒与纸团拾取投放",
+          shortDesc: "纸杯、纸盒与纸团拾取投放",
+          desc: "纸杯、纸盒与纸团依次拾取并投放垃圾桶",
           cat: "sorting",
           src: "media/dex/trash-cleanup.mp4",
           poster: "media/dex/trash-cleanup.jpg",
@@ -666,7 +1248,7 @@
           '</span>' +
           '<span class="pl-text">' +
             '<b>' + t.title + (t.dualBadge ? '<span class="pl-dual">' + t.dualBadge + '</span>' : '') + '</b>' +
-            '<small>' + t.desc + '</small>' +
+            '<small>' + (t.shortDesc || t.desc) + '</small>' +
           '</span>' +
           '<span class="pl-time">' + t.dur + '</span>';
         btn.addEventListener("click", function () {
@@ -793,8 +1375,72 @@
         plButtons[next].focus();
       });
 
+      /* Tactile reflex 5-GIF row switcher */
+      var reflexRow = document.getElementById("reflexRow");
+      var reflexStageImg = document.getElementById("reflexStageImg");
+      var reflexStageZoom = document.getElementById("reflexStageZoom");
+      var reflexStageTitle = document.getElementById("reflexStageTitle");
+      var reflexStageCap = document.getElementById("reflexStageCap");
+
+      if (reflexRow) {
+        reflexRow.addEventListener("click", function (e) {
+          var card = e.target.closest(".reflex-item");
+          if (!card) return;
+          var src = card.getAttribute("data-reflex-src");
+          var name = card.getAttribute("data-reflex-name");
+          var title = card.getAttribute("data-reflex-title");
+          var cap = card.getAttribute("data-reflex-cap");
+          reflexStageImg.src = src;
+          reflexStageTitle.textContent = name;
+          reflexStageCap.textContent = cap;
+          reflexStageZoom.setAttribute("data-zoom", src);
+          reflexStageZoom.setAttribute("data-title", title);
+          reflexStageZoom.setAttribute("data-cap", cap);
+          Array.prototype.forEach.call(reflexRow.querySelectorAll(".reflex-item"), function (it) {
+            it.setAttribute("aria-current", String(it === card));
+          });
+        });
+      }
+
+      /* Lightbox zoom for charts and reflex GIFs */
+      var lightbox = document.getElementById("lightbox");
+      var lightboxImg = document.getElementById("lightboxImg");
+      var lightboxTitle = document.getElementById("lightboxTitle");
+      var lightboxCap = document.getElementById("lightboxCap");
+      var lightboxClose = document.getElementById("lightboxClose");
+
+      function closeLightbox() {
+        lightbox.hidden = true;
+        lightboxImg.src = "";
+      }
+
+      document.addEventListener("click", function (e) {
+        var trigger = e.target.closest("[data-zoom]");
+        if (trigger) {
+          lightboxImg.src = trigger.getAttribute("data-zoom");
+          lightboxImg.alt = trigger.getAttribute("data-title") || "";
+          lightboxTitle.textContent = trigger.getAttribute("data-title") || "图表预览";
+          lightboxCap.textContent = trigger.getAttribute("data-cap") || "";
+          lightbox.hidden = false;
+          lightboxClose.focus();
+          return;
+        }
+        if (!lightbox.hidden && e.target === lightbox) {
+          closeLightbox();
+        }
+      });
+
+      lightboxClose.addEventListener("click", closeLightbox);
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
+      });
+
       function initFromHash() {
         var raw = (location.hash || "").replace(/^#/, "");
+        if (raw === "sim-benchmarks" || raw === "reflex" || raw === "stage" || raw === "top") {
+          if (curIndex < 0) selectTask(0, { autoplay: false, ver: "skewer", scrollList: false, smoothList: false });
+          return;
+        }
         if (raw === "oden-order" || raw === "oden-live") {
           var odenIdx = TASKS.findIndex(function (t) { return t.id === "oden"; });
           var targetOden = odenIdx >= 0 ? odenIdx : 0;
