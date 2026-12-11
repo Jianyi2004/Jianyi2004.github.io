@@ -24,7 +24,7 @@ My research interests include embodied intelligence, tactile dexterous manipulat
 - *2025.05*: &nbsp;🎉 Nominated for Outstanding Winner (Top 1.4% globally) in MCM/ICM as Team Leader 
 
 # Publications
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">2026</div><img src='images/TouchWAM.svg' alt="TouchWAM architecture: a video DiT and an action DiT coupled by joint self-attention, a tactile stream with tactile flow blocks, and a tactile reflex at inference" width="100%"></div></div>
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">2026.12</div><img src='images/TouchWAM.svg' alt="TouchWAM architecture: a video DiT and an action DiT coupled by joint self-attention, a tactile stream with tactile flow blocks, and a tactile reflex at inference" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
 [TouchWAM: Unification Unlocks Scale for Tactile Dexterous World Action Models](https://github.com/PhanesAI/TouchWAM/blob/main/assets/TouchWAM.pdf)
@@ -38,7 +38,7 @@ My research interests include embodied intelligence, tactile dexterous manipulat
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">2026</div><img src='images/TouchWorld_arch.png' alt="TouchWorld architecture: a 1 Hz high-level planning layer with a subtask planner and tactile world model, a 10 Hz visuo-tactile goal-conditioned policy layer, and a 30 Hz reactive tactile refinement layer" width="100%"></div></div>
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">2026.07</div><img src='images/TouchWorld_arch.png' alt="TouchWorld architecture: a 1 Hz high-level planning layer with a subtask planner and tactile world model, a 10 Hz visuo-tactile goal-conditioned policy layer, and a 30 Hz reactive tactile refinement layer" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
 [TouchWorld: A Predictive and Reactive Tactile Foundation Model for Dexterous Manipulation](https://arxiv.org/pdf/2607.07287)
@@ -52,7 +52,7 @@ My research interests include embodied intelligence, tactile dexterous manipulat
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">2026</div><img src='images/TouchAnytining.png' alt="sym" width="100%"></div></div>
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">2026.05</div><img src='images/TouchAnytining.png' alt="sym" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
 [TouchAnything: A Dataset and Framework for Bimanual Tactile Estimation from Egocentric Video](https://jianyi2004.github.io/TouchAnything-Website/)
@@ -66,23 +66,7 @@ My research interests include embodied intelligence, tactile dexterous manipulat
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">2025</div><img src='images/kfc-agent.png' alt="KFC-Agent multi-turn Linux kernel crash repair agent" width="100%"></div></div>
-<div class='paper-box-text' markdown="1">
-
-[KFC-Agent: Kernel Fault Corrector-Agent for Automated Linux Kernel Crash Repair](https://github.com/oscomp/first-prize-osf2025-LLM-based-kdump-analysis/tree/main)
-
-Qin Yuhuai, **Jianyi Zhou**, Yue Liang
-
-*Harbin Institute of Technology, Shenzhen*
-
-[**Code Repository**](https://github.com/oscomp/first-prize-osf2025-LLM-based-kdump-analysis/tree/main)
-- A multi-turn agent that explores crash reports, kernel source code, and execution feedback through an interactive Docker/SWE-ReX environment instead of generating a patch from a single long context.
-- Combines extensible tools with trace-based call-graph retrieval, a Planner built from historical crash reports and developer discussions, and a Memory module for reusable debugging experience.
-- On kbench with DeepSeek-V3 and four patches, KFC-Agent reaches 60.22% execution success, compared with 6.45% for kGym; its per-instance cost is $0.28.
-</div>
-</div>
-
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">2025</div><img src='images/INFUSE.png' alt="sym" width="100%"></div></div>
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">2026.02</div><img src='images/INFUSE.png' alt="sym" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
 [Inject Once Survive Later: Backdooring Vision-Language-Action Models to Persist Through Downstream Fine-tuning](https://arxiv.org/pdf/2602.00500)
@@ -96,8 +80,7 @@ Qin Yuhuai, **Jianyi Zhou**, Yue Liang
 </div>
 </div>
 
-
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">2025</div><img src='images/Conla.png' alt="sym" width="100%"></div></div>
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">2026.02</div><img src='images/Conla.png' alt="sym" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
 [ConLA: Contrastive Latent Action Learning from Human Videos for Robotic Manipulation](https://arxiv.org/pdf/2602.00557)
@@ -108,6 +91,22 @@ Weisheng Dai, Kai Lan, **Jianyi Zhou**, Bo Zhao, Xiu Su, Junwen Tong, Weili Guan
 
 [**Paper**](https://arxiv.org/pdf/2602.00557)
 - Contrastive latent action learning framework for robotic manipulation from human demonstration videos.
+</div>
+</div>
+
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">2025.08</div><img src='images/kfc-agent.png' alt="KFC-Agent multi-turn Linux kernel crash repair agent" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
+
+[KFC-Agent: Kernel Fault Corrector-Agent for Automated Linux Kernel Crash Repair](https://github.com/oscomp/first-prize-osf2025-LLM-based-kdump-analysis/tree/main)
+
+Qin Yuhuai, **Jianyi Zhou**, Yue Liang
+
+*Harbin Institute of Technology, Shenzhen*
+
+[**Code Repository**](https://github.com/oscomp/first-prize-osf2025-LLM-based-kdump-analysis/tree/main)
+- A multi-turn agent that explores crash reports, kernel source code, and execution feedback through an interactive Docker/SWE-ReX environment instead of generating a patch from a single long context.
+- Combines extensible tools with trace-based call-graph retrieval, a Planner built from historical crash reports and developer discussions, and a Memory module for reusable debugging experience.
+- On kbench with DeepSeek-V3 and four patches, KFC-Agent reaches 60.22% execution success, compared with 6.45% for kGym; its per-instance cost is $0.28.
 </div>
 </div>
 
