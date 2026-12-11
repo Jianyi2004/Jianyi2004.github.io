@@ -144,20 +144,6 @@ body { color: var(--text); }
   letter-spacing: .02em;
 }
 
-/* ---- Selected tag ---- */
-.tag-selected {
-  display: inline-block;
-  vertical-align: 2px;
-  margin-right: .4em;
-  padding: .05em .55em;
-  border-radius: 4px;
-  background: #fdf1d8;
-  color: #8a5a00;
-  font-size: .68em;
-  font-weight: 700;
-  letter-spacing: .03em;
-  text-transform: uppercase;
-}
 
 /* ---- BibTeX button + citation count (match link pills) ---- */
 .paper-box .bib-btn,

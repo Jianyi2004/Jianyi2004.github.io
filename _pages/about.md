@@ -27,7 +27,7 @@ My research focuses on **tactile dexterous manipulation**: building robots that 
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">2026.12</div><img src='images/TouchWAM.svg' alt="TouchWAM architecture: a video DiT and an action DiT coupled by joint self-attention, a tactile stream with tactile flow blocks, and a tactile reflex at inference" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
-<span class="tag-selected">Selected</span> [TouchWAM: Unification Unlocks Scale for Tactile Dexterous World Action Models](https://github.com/PhanesAI/TouchWAM/blob/main/assets/TouchWAM.pdf)
+[TouchWAM: Unification Unlocks Scale for Tactile Dexterous World Action Models](https://github.com/PhanesAI/TouchWAM/blob/main/assets/TouchWAM.pdf)
 
 **Jianyi Zhou**<sup>\*†</sup>, Yunhao Li<sup>\*†</sup>, Jiangbo Pei<sup>\*†‡</sup>, Feiyang Hong<sup>†</sup>, Maosheng Sun<sup>†</sup>, Kai Tang<sup>†</sup>, Junyu Qu<sup>†</sup>, Daoxuan Zhang<sup>†</sup>, Yujie Wei<sup>†</sup>, Yongjue Cen, Xushi Wang, Weisheng Dai, Ziteng Gao, Kaiyu Hu, Weili Guan, Shuo Yang<sup>§</sup>
 
@@ -51,7 +51,7 @@ My research focuses on **tactile dexterous manipulation**: building robots that 
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">2026.07</div><img src='images/TouchWorld_arch.png' alt="TouchWorld architecture: a 1 Hz high-level planning layer with a subtask planner and tactile world model, a 10 Hz visuo-tactile goal-conditioned policy layer, and a 30 Hz reactive tactile refinement layer" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
-<span class="tag-selected">Selected</span> [TouchWorld: A Predictive and Reactive Tactile Foundation Model for Dexterous Manipulation](https://arxiv.org/pdf/2607.07287)
+[TouchWorld: A Predictive and Reactive Tactile Foundation Model for Dexterous Manipulation](https://arxiv.org/pdf/2607.07287)
 
 **Jianyi Zhou**<sup>\*</sup>, Feiyang Hong<sup>\*</sup>, Yunhao Li<sup>\*</sup>, Yicheng Zhao, Yongjue Cen, Zirui Liu, Jiakang Huang, Zirui Chen, Ruiyang Zhang, Weizhuo Zhu, Xuhua Song, Shuo Yang<sup>†</sup>
 
