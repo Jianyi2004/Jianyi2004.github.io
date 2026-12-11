@@ -12,7 +12,7 @@ redirect_from:
 
 I am Jianyi Zhou (周健毅), a Ph.D. student at Harbin Institute of Technology, Shenzhen, advised by Prof. [Shuo Yang](https://homepage.hit.edu.cn/yangshuohit?lang=zh).
 
-My research focuses on **tactile dexterous manipulation**: building robots that can feel contact and react to it. My work ranges from tactile world action models ([TouchWAM](https://touchwam.phanes-ai.com/), [TouchWorld](https://phanes-lab.github.io/TouchWorld-website/)) to scaling tactile supervision with egocentric human video ([TouchAnything](https://jianyi2004.github.io/TouchAnything-Website/)). I am also interested in embodied AI security and agent systems for software engineering.
+My research focuses on **tactile dexterous manipulation**: building robots that can feel contact and react to it. I started by estimating touch from egocentric human video ([TouchAnything](https://jianyi2004.github.io/TouchAnything-Website/)), then built a predictive and reactive tactile foundation model ([TouchWorld](https://phanes-lab.github.io/TouchWorld-website/)), and most recently unified tactile data across embodiments to scale tactile dexterous world action models ([TouchWAM](https://touchwam.phanes-ai.com/)). I am also interested in embodied AI security and agent systems for software engineering.
 
 
 # News
@@ -92,6 +92,30 @@ My research focuses on **tactile dexterous manipulation**: building robots that 
   archivePrefix = {arXiv},
   primaryClass  = {cs.RO},
   url           = {https://arxiv.org/abs/2605.13083}
+}</pre></div>
+</div>
+</div>
+
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">2026.05</div><img src='images/ESARBench.png' alt="ESARBench: a UAV agent goes from mission start through exploration and clue discovery to locating the victim" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
+
+[ESARBench: A Benchmark for Agentic UAV Embodied Search and Rescue](https://arxiv.org/pdf/2605.01371)
+
+Daoxuan Zhang, Ping Chen, **Jianyi Zhou**, Shuo Yang
+
+*Harbin Institute of Technology, Shenzhen*
+
+[**Project Page**](https://4amgodvzx.github.io/ESAR.github.io) / [**Paper**](https://arxiv.org/pdf/2605.01371) / [**Code**](https://github.com/4amGodvzx/ESAR) / [**Data**](https://huggingface.co/datasets/4amGodvzx/ESAR) / <button class="bib-btn" type="button" aria-expanded="false">BibTeX</button> <span class="cite-count" data-paper-id="_1fbIXsAAAAJ:d1gkVwhDpl0C" hidden></span>
+- The first comprehensive benchmark for MLLM-driven UAV agents in embodied search and rescue, with four high-fidelity open environments built from real-world GIS data and 600 tasks modeled after real rescue cases.
+
+<div class="bibtex" markdown="0" hidden><button class="bib-copy" type="button">Copy</button><pre>@misc{zhang2026esarbenchbenchmarkagenticuav,
+  title         = {ESARBench: A Benchmark for Agentic UAV Embodied Search and Rescue},
+  author        = {Daoxuan Zhang and Ping Chen and Jianyi Zhou and Shuo Yang},
+  year          = {2026},
+  eprint        = {2605.01371},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2605.01371}
 }</pre></div>
 </div>
 </div>
