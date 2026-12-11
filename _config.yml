@@ -6,10 +6,10 @@
 # `jekyll serve`. If you change this file, please restart the server process.
 
 # Site Settings
-title                    : "Jianyi Zhou's Homepage"
+title                    : "Jianyi Zhou"
 description              : "Ph.D. student at Harbin Institute of Technology, Shenzhen. Research interests in embodied intelligence, tactile dexterous manipulation, embodied AI security, and agent systems and code intelligence."
 repository               : "Jianyi2004/Jianyi2004.github.io"
-google_scholar_stats_use_cdn : false
+google_scholar_stats_use_cdn : true
 
 # google analytics
 google_analytics_id      :  # get google_analytics_id from https://analytics.google.com/analytics/

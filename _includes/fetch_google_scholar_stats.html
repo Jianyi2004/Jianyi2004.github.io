@@ -16,7 +16,8 @@
       .then(function (data) {
         var totalCitation = document.getElementById('total_cit');
         if (totalCitation && Number.isFinite(Number(data.citedby))) {
-          totalCitation.textContent = Number(data.citedby).toLocaleString();
+          totalCitation.textContent = Number(data.citedby).toLocaleString() + ' citations';
+          totalCitation.hidden = false;
         }
 
         var publications = data.publications || {};
@@ -24,7 +25,8 @@
           var paperId = element.dataset.paperId || element.getAttribute('data');
           var publication = publications[paperId];
           if (publication && Number.isFinite(Number(publication.num_citations))) {
-            element.textContent = '| Citations: ' + Number(publication.num_citations).toLocaleString();
+            element.textContent = 'Citations: ' + Number(publication.num_citations).toLocaleString();
+            element.hidden = false;
           }
         });
       })
