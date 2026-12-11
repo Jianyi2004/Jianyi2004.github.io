@@ -21,7 +21,7 @@
         }
 
         var publications = data.publications || {};
-        document.querySelectorAll('.show_paper_citations').forEach(function (element) {
+        document.querySelectorAll('.cite-count, .show_paper_citations').forEach(function (element) {
           var paperId = element.dataset.paperId || element.getAttribute('data');
           var publication = publications[paperId];
           if (publication && Number.isFinite(Number(publication.num_citations))) {
