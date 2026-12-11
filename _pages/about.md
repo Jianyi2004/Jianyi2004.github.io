@@ -178,9 +178,7 @@ Qin Yuhuai, **Jianyi Zhou**, Yue Liang
 *Harbin Institute of Technology, Shenzhen*
 
 [**Code Repository**](https://github.com/oscomp/first-prize-osf2025-LLM-based-kdump-analysis/tree/main)
-- A multi-turn agent that explores crash reports, kernel source code, and execution feedback through an interactive Docker/SWE-ReX environment instead of generating a patch from a single long context.
-- Combines extensible tools with trace-based call-graph retrieval, a Planner built from historical crash reports and developer discussions, and a Memory module for reusable debugging experience.
-- On kbench with DeepSeek-V3 and four patches, KFC-Agent reaches 60.22% execution success, compared with 6.45% for kGym; its per-instance cost is $0.28.
+- A multi-turn agent that repairs Linux kernel crashes by interactively exploring crash reports, source code and execution feedback, reaching 60.22% execution success on kbench (vs. 6.45% for kGym).
 </div>
 </div>
 
