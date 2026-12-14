@@ -27,23 +27,23 @@ My research focuses on **tactile dexterous manipulation**: building robots that 
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">2026.12</div><img src='images/TouchWAM.svg' alt="TouchWAM architecture: a video DiT and an action DiT coupled by joint self-attention, a tactile stream with tactile flow blocks, and a tactile reflex at inference" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
-[TouchWAM: Unification Unlocks Scale for Tactile Dexterous World Action Models](https://github.com/PhanesAI/TouchWAM/blob/main/assets/TouchWAM.pdf)
+[TouchWAM: Unification Unlocks Scale for Tactile Dexterous World Action Models](https://arxiv.org/pdf/2612.09653)
 
 **Jianyi Zhou**<sup>\*†</sup>, Yunhao Li<sup>\*†</sup>, Jiangbo Pei<sup>\*†‡</sup>, Feiyang Hong<sup>†</sup>, Maosheng Sun<sup>†</sup>, Kai Tang<sup>†</sup>, Junyu Qu<sup>†</sup>, Daoxuan Zhang<sup>†</sup>, Yujie Wei<sup>†</sup>, Yongjue Cen, Xushi Wang, Weisheng Dai, Ziteng Gao, Kaiyu Hu, Weili Guan, Shuo Yang<sup>§</sup>
 
 *Harbin Institute of Technology, Shenzhen; PHANES AI* &nbsp; (<sup>\*</sup> Equal contribution; <sup>†</sup> Core contributors; <sup>‡</sup> Project lead; <sup>§</sup> Corresponding author)
 
-[**Project Page**](https://touchwam.phanes-ai.com/) / [**Paper**](https://github.com/PhanesAI/TouchWAM/blob/main/assets/TouchWAM.pdf) / [**Code**](https://github.com/PhanesAI/TouchWAM) / [**Data**](https://huggingface.co/collections/PHANES-AI/touchwam-datasets) / [**Model**](https://huggingface.co/collections/PHANES-AI/touchwam-models) / <button class="bib-btn" type="button" aria-expanded="false">BibTeX</button>
+[**Project Page**](https://touchwam.phanes-ai.com/) / [**Paper**](https://arxiv.org/pdf/2612.09653) / [**Code**](https://github.com/PhanesAI/TouchWAM) / [**Data**](https://huggingface.co/collections/PHANES-AI/touchwam-datasets) / [**Model**](https://huggingface.co/collections/PHANES-AI/touchwam-models) / <button class="bib-btn" type="button" aria-expanded="false">BibTeX</button>
 - A predictive-and-reactive tactile dexterous world action model that unifies tactile signals, hand joints and arm motion across embodiments into shared formats, pre-trained on 8,048 hours of unified human and robot data.
 
-<div class="bibtex" markdown="0" hidden><button class="bib-copy" type="button">Copy</button><pre>@article{zhou2026touchwam,
-  title   = {TouchWAM: Unification Unlocks Scale for
-             Tactile Dexterous World Action Models},
-  author  = {Zhou, Jianyi and Li, Yunhao and Pei, Jiangbo and Hong, Feiyang and
-             Sun, Maosheng and Tang, Kai and Qu, Junyu and Zhang, Daoxuan and
-             Wei, Yujie and Cen, Yongjue and Wang, Xushi and Dai, Weisheng and
-             Gao, Ziteng and Hu, Kaiyu and Guan, Weili and Yang, Shuo},
-  year    = {2026}
+<div class="bibtex" markdown="0" hidden><button class="bib-copy" type="button">Copy</button><pre>@misc{zhou2026touchwamunificationunlocksscale,
+  title         = {TouchWAM: Unification Unlocks Scale for Tactile Dexterous World Action Models},
+  author        = {Jianyi Zhou and Yunhao Li and Jiangbo Pei and Feiyang Hong and Maosheng Sun and Kai Tang and Junyu Qu and Daoxuan Zhang and Yujie Wei and Yongjue Cen and Xushi Wang and Weisheng Dai and Ziteng Gao and Kaiyu Hu and Weili Guan and Shuo Yang},
+  year          = {2026},
+  eprint        = {2612.09653},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2612.09653}
 }</pre></div>
 </div>
 </div>
@@ -57,7 +57,7 @@ My research focuses on **tactile dexterous manipulation**: building robots that 
 
 *Harbin Institute of Technology, Shenzhen; PHANES AI* &nbsp; (<sup>\*</sup> Equal contribution; <sup>†</sup> Corresponding author)
 
-[**Project Page**](https://phanes-lab.github.io/TouchWorld-website/) / [**Paper**](https://arxiv.org/pdf/2607.07287) / <button class="bib-btn" type="button" aria-expanded="false">BibTeX</button> <span class="cite-count" data-paper-id="_1fbIXsAAAAJ:2osOgNQ5qMEC" hidden></span>
+[**Project Page**](https://phanes-lab.github.io/TouchWorld-website/) / [**Paper**](https://arxiv.org/pdf/2607.07287) / <button class="bib-btn" type="button" aria-expanded="false">BibTeX</button>
 - A predictive-and-reactive tactile foundation model that combines contact-aware tactile subgoal prediction with high-frequency residual refinement for robust dexterous manipulation.
 
 <div class="bibtex" markdown="0" hidden><button class="bib-copy" type="button">Copy</button><pre>@misc{zhou2026touchworldpredictivereactivetactile,
@@ -81,7 +81,7 @@ My research focuses on **tactile dexterous manipulation**: building robots that 
 
 *Harbin Institute of Technology, Shenzhen; Meituan Academy of Robotics; Tsinghua Shenzhen International Graduate School, Tsinghua University*
 
-[**Project Page**](https://jianyi2004.github.io/TouchAnything-Website/) / [**Paper**](https://arxiv.org/pdf/2605.13083) / <button class="bib-btn" type="button" aria-expanded="false">BibTeX</button> <span class="cite-count" data-paper-id="_1fbIXsAAAAJ:9yKSN-GCB0IC" hidden></span>
+[**Project Page**](https://jianyi2004.github.io/TouchAnything-Website/) / [**Paper**](https://arxiv.org/pdf/2605.13083) / <button class="bib-btn" type="button" aria-expanded="false">BibTeX</button>
 - The first large-scale multi-view tactile dataset for egocentric hand-object interaction with bimanual 3D hand pose annotations and dense continuous pressure maps.
 
 <div class="bibtex" markdown="0" hidden><button class="bib-copy" type="button">Copy</button><pre>@misc{zhou2026touchanythingdatasetframeworkbimanual,
@@ -105,7 +105,7 @@ Daoxuan Zhang, Ping Chen, **Jianyi Zhou**, Shuo Yang
 
 *Harbin Institute of Technology, Shenzhen*
 
-[**Project Page**](https://4amgodvzx.github.io/ESAR.github.io) / [**Paper**](https://arxiv.org/pdf/2605.01371) / [**Code**](https://github.com/4amGodvzx/ESAR) / [**Data**](https://huggingface.co/datasets/4amGodvzx/ESAR) / <button class="bib-btn" type="button" aria-expanded="false">BibTeX</button> <span class="cite-count" data-paper-id="_1fbIXsAAAAJ:d1gkVwhDpl0C" hidden></span>
+[**Project Page**](https://4amgodvzx.github.io/ESAR.github.io) / [**Paper**](https://arxiv.org/pdf/2605.01371) / [**Code**](https://github.com/4amGodvzx/ESAR) / [**Data**](https://huggingface.co/datasets/4amGodvzx/ESAR) / <button class="bib-btn" type="button" aria-expanded="false">BibTeX</button>
 - The first comprehensive benchmark for MLLM-driven UAV agents in embodied search and rescue, with four high-fidelity open environments built from real-world GIS data and 600 tasks modeled after real rescue cases.
 
 <div class="bibtex" markdown="0" hidden><button class="bib-copy" type="button">Copy</button><pre>@misc{zhang2026esarbenchbenchmarkagenticuav,
@@ -129,7 +129,7 @@ Daoxuan Zhang, Ping Chen, **Jianyi Zhou**, Shuo Yang
 
 *Harbin Institute of Technology, Shenzhen; Meituan Academy of Robotics; Shanghai Jiaotong University; National University of Singapore; Central South University*
 
-[**Paper**](https://arxiv.org/pdf/2602.00500) / <button class="bib-btn" type="button" aria-expanded="false">BibTeX</button> <span class="cite-count" data-paper-id="_1fbIXsAAAAJ:u-x6o8ySG0sC" hidden></span>
+[**Paper**](https://arxiv.org/pdf/2602.00500) / <button class="bib-btn" type="button" aria-expanded="false">BibTeX</button>
 - Research on backdoor attacks and security vulnerabilities in vision-language-action models for embodied AI systems.
 
 <div class="bibtex" markdown="0" hidden><button class="bib-copy" type="button">Copy</button><pre>@misc{zhou2026injectsurvivelaterbackdooring,
@@ -153,7 +153,7 @@ Weisheng Dai, Kai Lan, **Jianyi Zhou**, Bo Zhao, Xiu Su, Junwen Tong, Weili Guan
 
 *Harbin Institute of Technology, Shenzhen; ZTE Corporation; Shanghai Jiao Tong University; Central South University*
 
-[**Paper**](https://arxiv.org/pdf/2602.00557) / <button class="bib-btn" type="button" aria-expanded="false">BibTeX</button> <span class="cite-count" data-paper-id="_1fbIXsAAAAJ:u5HHmVD_uO8C" hidden></span>
+[**Paper**](https://arxiv.org/pdf/2602.00557) / <button class="bib-btn" type="button" aria-expanded="false">BibTeX</button>
 - Contrastive latent action learning framework for robotic manipulation from human demonstration videos.
 
 <div class="bibtex" markdown="0" hidden><button class="bib-copy" type="button">Copy</button><pre>@misc{dai2026conlacontrastivelatentaction,
