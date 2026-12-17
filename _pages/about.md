@@ -16,6 +16,7 @@ My research focuses on **tactile dexterous manipulation**: building robots that 
 
 
 # News
+- *2026.12*: &nbsp;🎉 Our paper [TouchWorld](https://phanes-lab.github.io/TouchWorld-website/) was accepted to **ICLR 2027**!
 - *2026.12*: &nbsp;🚀 Our paper [TouchWAM](https://touchwam.phanes-ai.com/) was released, with code, data and models!
 - *2026.07*: &nbsp;📄 Our paper [TouchWorld](https://arxiv.org/abs/2607.07287) was released on arXiv!
 - *2026.05*: &nbsp;🖐️ Our project [TouchAnything](https://jianyi2004.github.io/TouchAnything-Website/) was released!
@@ -48,7 +49,7 @@ My research focuses on **tactile dexterous manipulation**: building robots that 
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">2026.07</div><img src='images/TouchWorld_arch.png' alt="TouchWorld architecture: a 1 Hz high-level planning layer with a subtask planner and tactile world model, a 10 Hz visuo-tactile goal-conditioned policy layer, and a 30 Hz reactive tactile refinement layer" width="100%"></div></div>
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">ICLR 2027</div><img src='images/TouchWorld_arch.png' alt="TouchWorld architecture: a 1 Hz high-level planning layer with a subtask planner and tactile world model, a 10 Hz visuo-tactile goal-conditioned policy layer, and a 30 Hz reactive tactile refinement layer" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
 [TouchWorld: A Predictive and Reactive Tactile Foundation Model for Dexterous Manipulation](https://arxiv.org/pdf/2607.07287)
@@ -57,17 +58,17 @@ My research focuses on **tactile dexterous manipulation**: building robots that 
 
 *Harbin Institute of Technology, Shenzhen; PHANES AI* &nbsp; (<sup>\*</sup> Equal contribution; <sup>†</sup> Corresponding author)
 
+**ICLR 2027**
+
 [**Project Page**](https://phanes-lab.github.io/TouchWorld-website/) / [**Paper**](https://arxiv.org/pdf/2607.07287) / <button class="bib-btn" type="button" aria-expanded="false">BibTeX</button>
 - A predictive-and-reactive tactile foundation model that combines contact-aware tactile subgoal prediction with high-frequency residual refinement for robust dexterous manipulation.
 
-<div class="bibtex" markdown="0" hidden><button class="bib-copy" type="button">Copy</button><pre>@misc{zhou2026touchworldpredictivereactivetactile,
-  title         = {TouchWorld: A Predictive and Reactive Tactile Foundation Model for Dexterous Manipulation},
-  author        = {Jianyi Zhou and Feiyang Hong and Yunhao Li and Yicheng Zhao and Yongjue Cen and Zirui Liu and Jiakang Huang and Zirui Chen and Ruiyang Zhang and Weizhuo Zhu and Xuhua Song and Shuo Yang},
-  year          = {2026},
-  eprint        = {2607.07287},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.RO},
-  url           = {https://arxiv.org/abs/2607.07287}
+<div class="bibtex" markdown="0" hidden><button class="bib-copy" type="button">Copy</button><pre>@inproceedings{zhou2027touchworld,
+  title     = {TouchWorld: A Predictive and Reactive Tactile Foundation Model for Dexterous Manipulation},
+  author    = {Jianyi Zhou and Feiyang Hong and Yunhao Li and Yicheng Zhao and Yongjue Cen and Zirui Liu and Jiakang Huang and Zirui Chen and Ruiyang Zhang and Weizhuo Zhu and Xuhua Song and Shuo Yang},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027},
+  url       = {https://arxiv.org/abs/2607.07287}
 }</pre></div>
 </div>
 </div>
